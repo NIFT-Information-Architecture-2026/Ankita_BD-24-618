@@ -115,7 +115,7 @@ const ITINERARY_DAYS_DATA = {
       { name: "Mecca Masjid", meta: "Heritage • Faith • 300m away • Free Entry", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 45 mins", hours: "🟢 Open Now • Closes 9:00 PM", image: "assets/places/mecca-masjid.jpg" },
       { name: "Salar Jung Museum", meta: "World Art Museum • 800m away • ₹50 Entry", entry: "🎫 ₹50 Entry", dwell: "🕒 Dwell: 3.0 hrs", hours: "🟢 Open Now • Closes 5:00 PM", image: "assets/places/salar-jung-museum.jpg" },
       { name: "Badshahi Ashurkhana", meta: "Enamel Tilework • 900m away • Free Entry", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 45 mins", hours: "🟢 Open Now • Closes 7:00 PM", image: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=400&q=80" },
-      { name: "British Residency (Koti)", meta: "Colonial Palladian Mansion • 1.2 km away", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 1.0 hr", hours: "🟢 Open Now • Closes 4:30 PM", image: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=400&q=80" }
+      { name: "British Residency (Koti)", meta: "Colonial Palladian Mansion • 1.2 km away", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 1.0 hr", hours: "🟢 Open Now • Closes 4:30 PM", image: "assets/places/british-residency.jpg" }
     ]
   },
   2: {
@@ -127,7 +127,7 @@ const ITINERARY_DAYS_DATA = {
       {
         id: "day2-stop1",
         name: "Golconda Fort",
-        image: "https://images.unsplash.com/photo-1627894483216-2138af692e32?auto=format&fit=crop&w=400&q=80",
+        image: "assets/places/golconda-fort.jpg",
         entry: "🎫 ₹25 Entry",
         dwell: "🕒 Dwell: 3.0 hrs",
         status: "🟢 Open Now • Closes 5:30 PM",
@@ -143,7 +143,7 @@ const ITINERARY_DAYS_DATA = {
       {
         id: "day2-stop2",
         name: "Qutb Shahi Tombs",
-        image: "https://images.unsplash.com/photo-1596178065887-1198b6148b2b?auto=format&fit=crop&w=400&q=80",
+        image: "assets/places/qutb-shahi-tombs.jpg",
         entry: "🎫 ₹25 Entry",
         dwell: "🕒 Dwell: 2.0 hrs",
         status: "🟢 Open Now • Closes 6:30 PM",
@@ -176,7 +176,7 @@ const ITINERARY_DAYS_DATA = {
     nextStop: {
       name: "Qutb Shahi Tombs",
       eta: "~ 12 min away • 2.4 km",
-      image: "https://images.unsplash.com/photo-1596178065887-1198b6148b2b?auto=format&fit=crop&w=200&q=80"
+      image: "assets/places/qutb-shahi-tombs.jpg"
     },
     swappables: [
       { name: "Hayat Bakshi Begum Mosque", meta: "Grand 17th-c. Mosque • 1 km away • Free", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 45 mins", hours: "🟢 Open Now • Closes 8:00 PM", image: "https://images.unsplash.com/photo-1585123388867-3bfe6dd4bdbf?auto=format&fit=crop&w=400&q=80" },
@@ -193,7 +193,7 @@ const ITINERARY_DAYS_DATA = {
       {
         id: "day3-stop1",
         name: "Durgam Cheruvu & Cable Bridge",
-        image: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=400&q=80",
+        image: "assets/places/durgam-cheruvu.jpg",
         entry: "🎫 Free Entry",
         dwell: "🕒 Dwell: 2.0 hrs",
         status: "🟢 Open Now • Closes 8:00 PM",
@@ -209,7 +209,7 @@ const ITINERARY_DAYS_DATA = {
       {
         id: "day3-stop2",
         name: "Shilparamam Arts & Crafts Village",
-        image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=400&q=80",
+        image: "assets/places/shilparamam.jpg",
         entry: "🎫 ₹60 Entry",
         dwell: "🕒 Dwell: 2.5 hrs",
         status: "🟢 Open Now • Closes 8:30 PM",
@@ -225,7 +225,7 @@ const ITINERARY_DAYS_DATA = {
       {
         id: "day3-stop3",
         name: "Raidurg Skywalk & Knowledge City",
-        image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=400&q=80",
+        image: "assets/places/raidurg-skywalk.jpg",
         entry: "🎫 Free Entry",
         dwell: "🕒 Dwell: 1.0 hr",
         status: "🟢 Open Now • Open 24 Hours",
@@ -242,11 +242,11 @@ const ITINERARY_DAYS_DATA = {
     nextStop: {
       name: "Shilparamam Arts & Crafts Village",
       eta: "~ 10 min away • 2.5 km",
-      image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=200&q=80"
+      image: "assets/places/shilparamam.jpg"
     },
     swappables: [
-      { name: "State Gallery of Art", meta: "Modern Indian Art • 1.5 km away • Free", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 1.0 hr", hours: "🟢 Open Now • Closes 7:00 PM", image: "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=400&q=80" },
-      { name: "Inorbit Mall Lake Terrace", meta: "Retail & Overlook Boardwalk • 800m away", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 1.5 hrs", hours: "🟢 Open Now • Closes 10:00 PM", image: "https://images.unsplash.com/photo-1567449303078-57ad995bd301?auto=format&fit=crop&w=400&q=80" },
+      { name: "State Gallery of Art", meta: "Modern Indian Art • 1.5 km away • Free", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 1.0 hr", hours: "🟢 Open Now • Closes 7:00 PM", image: "assets/places/state-art-gallery.jpg" },
+      { name: "Inorbit Mall Lake Terrace", meta: "Retail & Overlook Boardwalk • 800m away", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 1.5 hrs", hours: "🟢 Open Now • Closes 10:00 PM", image: "assets/places/inorbit-mall.jpg" },
       { name: "Cyber Gateway Tech Plaza", meta: "Iconic Tech Hub Gateway • 600m away", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 30 mins", hours: "🟢 Open Now • Open 24 Hours", image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=400&q=80" }
     ]
   },
@@ -259,7 +259,7 @@ const ITINERARY_DAYS_DATA = {
       {
         id: "day4-stop1",
         name: "Hussain Sagar Lake & Buddha Statue",
-        image: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=400&q=80",
+        image: "assets/places/hussain-sagar-lake.jpg",
         entry: "🎫 ₹20 Boat Ride",
         dwell: "🕒 Dwell: 1.5 hrs",
         status: "🟢 Open Now • Closes 8:30 PM",
@@ -275,7 +275,7 @@ const ITINERARY_DAYS_DATA = {
       {
         id: "day4-stop2",
         name: "Birla Mandir & Planetarium",
-        image: "https://images.unsplash.com/photo-1566127444979-b3d2b654e3d7?auto=format&fit=crop&w=400&q=80",
+        image: "assets/places/birla-mandir.jpg",
         entry: "🎫 Free Entry",
         dwell: "🕒 Dwell: 1.5 hrs",
         status: "🟢 Open Now • Closes 9:00 PM",
@@ -308,7 +308,7 @@ const ITINERARY_DAYS_DATA = {
     nextStop: {
       name: "Birla Mandir & Planetarium",
       eta: "~ 10 min away • 2.0 km",
-      image: "https://images.unsplash.com/photo-1566127444979-b3d2b654e3d7?auto=format&fit=crop&w=200&q=80"
+      image: "assets/places/birla-mandir.jpg"
     },
     swappables: [
       { name: "Sanjeevaiah Park", meta: "Lakeside Rose & Rock Gardens • 1 km away", entry: "🎫 ₹20 Entry", dwell: "🕒 Dwell: 1.0 hr", hours: "🟢 Open Now • Closes 7:00 PM", image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=400&q=80" },
@@ -1096,20 +1096,20 @@ function buildCustomItinerary(travelDynamic, budgetTier, durationDays) {
       let stops = [];
       if (normDyn === "Solo") {
         stops = [
-          { id: "day2-stop1", name: "Golconda Fort Citadel Trek", image: "https://images.unsplash.com/photo-1627894483216-2138af692e32?auto=format&fit=crop&w=400&q=80", entry: "🎫 ₹25 Entry", dwell: "🕒 Dwell: 3.0 hrs", status: "🟢 Open Now • Closes 5:30 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[1]] } },
-          { id: "day2-stop2", name: "Qutb Shahi Tombs", image: "https://images.unsplash.com/photo-1596178065887-1198b6148b2b?auto=format&fit=crop&w=400&q=80", entry: "🎫 ₹25 Entry", dwell: "🕒 Dwell: 2.0 hrs", status: "🟢 Open Now • Closes 6:30 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[1], foods[2] || foods[0]] } },
+          { id: "day2-stop1", name: "Golconda Fort Citadel Trek", image: "assets/places/golconda-fort.jpg", entry: "🎫 ₹25 Entry", dwell: "🕒 Dwell: 3.0 hrs", status: "🟢 Open Now • Closes 5:30 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[1]] } },
+          { id: "day2-stop2", name: "Qutb Shahi Tombs", image: "assets/places/qutb-shahi-tombs.jpg", entry: "🎫 ₹25 Entry", dwell: "🕒 Dwell: 2.0 hrs", status: "🟢 Open Now • Closes 6:30 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[1], foods[2] || foods[0]] } },
           { id: "day2-stop3", name: "Taramati Baradari", image: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=400&q=80", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 1.5 hrs", status: "🟢 Open Now • Closes 6:00 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[2] || foods[1]] } }
         ];
       } else if (normDyn === "Duo") {
         stops = [
           { id: "day2-stop1", name: "Taramati Baradari Sunset Pavilion", image: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=400&q=80", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 1.5 hrs", status: "🟢 Open Now • Closes 6:00 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[1]] } },
-          { id: "day2-stop2", name: "Qutb Shahi Tombs Heritage Garden", image: "https://images.unsplash.com/photo-1596178065887-1198b6148b2b?auto=format&fit=crop&w=400&q=80", entry: "🎫 ₹25 Entry", dwell: "🕒 Dwell: 2.0 hrs", status: "🟢 Open Now • Closes 6:30 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[1], foods[2] || foods[0]] } },
-          { id: "day2-stop3", name: "Golconda Fort Scenic Outlook", image: "https://images.unsplash.com/photo-1627894483216-2138af692e32?auto=format&fit=crop&w=400&q=80", entry: "🎫 ₹25 Entry", dwell: "🕒 Dwell: 2.0 hrs", status: "🟢 Open Now • Closes 5:30 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[2] || foods[1]] } }
+          { id: "day2-stop2", name: "Qutb Shahi Tombs Heritage Garden", image: "assets/places/qutb-shahi-tombs.jpg", entry: "🎫 ₹25 Entry", dwell: "🕒 Dwell: 2.0 hrs", status: "🟢 Open Now • Closes 6:30 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[1], foods[2] || foods[0]] } },
+          { id: "day2-stop3", name: "Golconda Fort Scenic Outlook", image: "assets/places/golconda-fort.jpg", entry: "🎫 ₹25 Entry", dwell: "🕒 Dwell: 2.0 hrs", status: "🟢 Open Now • Closes 5:30 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[2] || foods[1]] } }
         ];
       } else {
         stops = [
-          { id: "day2-stop1", name: "Golconda Fort & Royal Tombs", image: "https://images.unsplash.com/photo-1627894483216-2138af692e32?auto=format&fit=crop&w=400&q=80", entry: "🎫 ₹25 Entry", dwell: "🕒 Dwell: 2.5 hrs", status: "🟢 Open Now • Closes 5:30 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[1]] } },
-          { id: "day2-stop2", name: "Qutb Shahi Tombs Serene Grounds", image: "https://images.unsplash.com/photo-1596178065887-1198b6148b2b?auto=format&fit=crop&w=400&q=80", entry: "🎫 ₹25 Entry", dwell: "🕒 Dwell: 2.0 hrs", status: "🟢 Open Now • Closes 6:30 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[1], foods[2] || foods[0]] } },
+          { id: "day2-stop1", name: "Golconda Fort & Royal Tombs", image: "assets/places/golconda-fort.jpg", entry: "🎫 ₹25 Entry", dwell: "🕒 Dwell: 2.5 hrs", status: "🟢 Open Now • Closes 5:30 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[1]] } },
+          { id: "day2-stop2", name: "Qutb Shahi Tombs Serene Grounds", image: "assets/places/qutb-shahi-tombs.jpg", entry: "🎫 ₹25 Entry", dwell: "🕒 Dwell: 2.0 hrs", status: "🟢 Open Now • Closes 6:30 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[1], foods[2] || foods[0]] } },
           { id: "day2-stop3", name: "Taramati Baradari", image: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=400&q=80", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 1.5 hrs", status: "🟢 Open Now • Closes 6:00 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[2] || foods[1]] } }
         ];
       }
@@ -1119,28 +1119,28 @@ function buildCustomItinerary(travelDynamic, budgetTier, durationDays) {
         clusterName: "Western Fort & Royal Tombs",
         subtitle: "Western Fort & Royal Tombs • 3.2 km Cluster",
         stops: stops,
-        nextStop: { name: "Qutb Shahi Tombs", eta: "~ 12 min away • 2.4 km", image: "https://images.unsplash.com/photo-1596178065887-1198b6148b2b?auto=format&fit=crop&w=200&q=80" },
+        nextStop: { name: "Qutb Shahi Tombs", eta: "~ 12 min away • 2.4 km", image: "assets/places/qutb-shahi-tombs.jpg" },
         swappables: ITINERARY_DAYS_DATA[2].swappables
       };
     } else if (d === 3) {
       let stops = [];
       if (normDyn === "Solo") {
         stops = [
-          { id: "day3-stop1", name: "Durgam Cheruvu Walkway & Cable Bridge", image: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=400&q=80", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 2.0 hrs", status: "🟢 Open Now • Closes 8:00 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[1]] } },
-          { id: "day3-stop2", name: "Shilparamam Craft Village", image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=400&q=80", entry: "🎫 ₹60 Entry", dwell: "🕒 Dwell: 2.5 hrs", status: "🟢 Open Now • Closes 8:30 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[1], foods[2] || foods[0]] } },
-          { id: "day3-stop3", name: "Raidurg Skywalk & Knowledge City", image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=400&q=80", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 1.0 hr", status: "🟢 Open Now • Open 24 Hours", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[2] || foods[1]] } }
+          { id: "day3-stop1", name: "Durgam Cheruvu Walkway & Cable Bridge", image: "assets/places/durgam-cheruvu.jpg", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 2.0 hrs", status: "🟢 Open Now • Closes 8:00 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[1]] } },
+          { id: "day3-stop2", name: "Shilparamam Craft Village", image: "assets/places/shilparamam.jpg", entry: "🎫 ₹60 Entry", dwell: "🕒 Dwell: 2.5 hrs", status: "🟢 Open Now • Closes 8:30 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[1], foods[2] || foods[0]] } },
+          { id: "day3-stop3", name: "Raidurg Skywalk & Knowledge City", image: "assets/places/raidurg-skywalk.jpg", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 1.0 hr", status: "🟢 Open Now • Open 24 Hours", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[2] || foods[1]] } }
         ];
       } else if (normDyn === "Duo") {
         stops = [
-          { id: "day3-stop1", name: "Durgam Cheruvu Lake Promenade", image: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=400&q=80", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 2.0 hrs", status: "🟢 Open Now • Closes 8:00 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[1]] } },
-          { id: "day3-stop2", name: "Inorbit Lake Terrace", image: "https://images.unsplash.com/photo-1567449303078-57ad995bd301?auto=format&fit=crop&w=400&q=80", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 1.5 hrs", status: "🟢 Open Now • Closes 10:00 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[1], foods[2] || foods[0]] } },
-          { id: "day3-stop3", name: "Raidurg Skywalk Illumination", image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=400&q=80", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 1.0 hr", status: "🟢 Open Now • Open 24 Hours", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[2] || foods[1]] } }
+          { id: "day3-stop1", name: "Durgam Cheruvu Lake Promenade", image: "assets/places/durgam-cheruvu.jpg", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 2.0 hrs", status: "🟢 Open Now • Closes 8:00 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[1]] } },
+          { id: "day3-stop2", name: "Inorbit Lake Terrace", image: "assets/places/inorbit-mall.jpg", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 1.5 hrs", status: "🟢 Open Now • Closes 10:00 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[1], foods[2] || foods[0]] } },
+          { id: "day3-stop3", name: "Raidurg Skywalk Illumination", image: "assets/places/raidurg-skywalk.jpg", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 1.0 hr", status: "🟢 Open Now • Open 24 Hours", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[2] || foods[1]] } }
         ];
       } else {
         stops = [
-          { id: "day3-stop1", name: "Shilparamam Arts & Crafts Village", image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=400&q=80", entry: "🎫 ₹60 Entry", dwell: "🕒 Dwell: 2.5 hrs", status: "🟢 Open Now • Closes 8:30 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[1]] } },
-          { id: "day3-stop2", name: "Durgam Cheruvu Family Park", image: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=400&q=80", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 2.0 hrs", status: "🟢 Open Now • Closes 8:00 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[1], foods[2] || foods[0]] } },
-          { id: "day3-stop3", name: "Raidurg Skywalk & Knowledge City", image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=400&q=80", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 1.0 hr", status: "🟢 Open Now • Open 24 Hours", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[2] || foods[1]] } }
+          { id: "day3-stop1", name: "Shilparamam Arts & Crafts Village", image: "assets/places/shilparamam.jpg", entry: "🎫 ₹60 Entry", dwell: "🕒 Dwell: 2.5 hrs", status: "🟢 Open Now • Closes 8:30 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[1]] } },
+          { id: "day3-stop2", name: "Durgam Cheruvu Family Park", image: "assets/places/durgam-cheruvu.jpg", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 2.0 hrs", status: "🟢 Open Now • Closes 8:00 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[1], foods[2] || foods[0]] } },
+          { id: "day3-stop3", name: "Raidurg Skywalk & Knowledge City", image: "assets/places/raidurg-skywalk.jpg", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 1.0 hr", status: "🟢 Open Now • Open 24 Hours", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[2] || foods[1]] } }
         ];
       }
       result[3] = {
@@ -1149,27 +1149,27 @@ function buildCustomItinerary(travelDynamic, budgetTier, durationDays) {
         clusterName: "Hitec City Corridor",
         subtitle: "Hitec City & Modern Cyberabad • 2.5 km Cluster",
         stops: stops,
-        nextStop: { name: "Shilparamam Arts & Crafts Village", eta: "~ 10 min away • 2.5 km", image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=200&q=80" },
+        nextStop: { name: "Shilparamam Arts & Crafts Village", eta: "~ 10 min away • 2.5 km", image: "assets/places/shilparamam.jpg" },
         swappables: ITINERARY_DAYS_DATA[3].swappables
       };
     } else if (d === 4) {
       let stops = [];
       if (normDyn === "Solo") {
         stops = [
-          { id: "day4-stop1", name: "Hussain Sagar Lake & Buddha Statue", image: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=400&q=80", entry: "🎫 ₹20 Boat Ride", dwell: "🕒 Dwell: 1.5 hrs", status: "🟢 Open Now • Closes 8:30 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[1]] } },
-          { id: "day4-stop2", name: "Birla Mandir & Planetarium", image: "https://images.unsplash.com/photo-1566127444979-b3d2b654e3d7?auto=format&fit=crop&w=400&q=80", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 1.5 hrs", status: "🟢 Open Now • Closes 9:00 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[1], foods[2] || foods[0]] } },
+          { id: "day4-stop1", name: "Hussain Sagar Lake & Buddha Statue", image: "assets/places/hussain-sagar-lake.jpg", entry: "🎫 ₹20 Boat Ride", dwell: "🕒 Dwell: 1.5 hrs", status: "🟢 Open Now • Closes 8:30 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[1]] } },
+          { id: "day4-stop2", name: "Birla Mandir & Planetarium", image: "assets/places/birla-mandir.jpg", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 1.5 hrs", status: "🟢 Open Now • Closes 9:00 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[1], foods[2] || foods[0]] } },
           { id: "day4-stop3", name: "Tank Bund Promenade", image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=400&q=80", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 1.0 hr", status: "🟢 Open Now • Open 24 Hours", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[2] || foods[1]] } }
         ];
       } else if (normDyn === "Duo") {
         stops = [
-          { id: "day4-stop1", name: "Hussainsagar Sunset Boat Cruise", image: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=400&q=80", entry: "🎫 ₹50 Speedboat", dwell: "🕒 Dwell: 1.5 hrs", status: "🟢 Open Now • Closes 8:30 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[1]] } },
+          { id: "day4-stop1", name: "Hussainsagar Sunset Boat Cruise", image: "assets/places/hussain-sagar-lake.jpg", entry: "🎫 ₹50 Speedboat", dwell: "🕒 Dwell: 1.5 hrs", status: "🟢 Open Now • Closes 8:30 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[1]] } },
           { id: "day4-stop2", name: "Lumbini Park Musical Fountain", image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=400&q=80", entry: "🎫 ₹20 Entry", dwell: "🕒 Dwell: 1.5 hrs", status: "🟢 Open Now • Closes 9:00 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[1], foods[2] || foods[0]] } },
-          { id: "day4-stop3", name: "Birla Mandir Hilltop View", image: "https://images.unsplash.com/photo-1566127444979-b3d2b654e3d7?auto=format&fit=crop&w=400&q=80", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 1.5 hrs", status: "🟢 Open Now • Closes 9:00 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[2] || foods[1]] } }
+          { id: "day4-stop3", name: "Birla Mandir Hilltop View", image: "assets/places/birla-mandir.jpg", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 1.5 hrs", status: "🟢 Open Now • Closes 9:00 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[2] || foods[1]] } }
         ];
       } else {
         stops = [
           { id: "day4-stop1", name: "Birla Science Museum & Planetarium", image: "https://images.unsplash.com/photo-1566127444979-b3d2b654e3d7?auto=format&fit=crop&w=400&q=80", entry: "🎫 ₹50 Entry", dwell: "🕒 Dwell: 2.0 hrs", status: "🟢 Open Now • Closes 8:00 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[1]] } },
-          { id: "day4-stop2", name: "Buddha Statue Lake Boat Ride", image: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=400&q=80", entry: "🎫 ₹20 Boat Ride", dwell: "🕒 Dwell: 1.5 hrs", status: "🟢 Open Now • Closes 8:30 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[1], foods[2] || foods[0]] } },
+          { id: "day4-stop2", name: "Buddha Statue Lake Boat Ride", image: "assets/places/hussain-sagar-lake.jpg", entry: "🎫 ₹20 Boat Ride", dwell: "🕒 Dwell: 1.5 hrs", status: "🟢 Open Now • Closes 8:30 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[1], foods[2] || foods[0]] } },
           { id: "day4-stop3", name: "Lumbini Park & Laser Show", image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=400&q=80", entry: "🎫 ₹20 Entry", dwell: "🕒 Dwell: 1.5 hrs", status: "🟢 Open Now • Closes 9:00 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[2] || foods[1]] } }
         ];
       }
@@ -1179,7 +1179,7 @@ function buildCustomItinerary(travelDynamic, budgetTier, durationDays) {
         clusterName: "Hussainsagar Cultural Belt",
         subtitle: "Hussainsagar & Cultural Belt • 2.0 km Cluster",
         stops: stops,
-        nextStop: { name: "Birla Mandir & Planetarium", eta: "~ 10 min away • 2.0 km", image: "https://images.unsplash.com/photo-1566127444979-b3d2b654e3d7?auto=format&fit=crop&w=200&q=80" },
+        nextStop: { name: "Birla Mandir & Planetarium", eta: "~ 10 min away • 2.0 km", image: "assets/places/birla-mandir.jpg" },
         swappables: ITINERARY_DAYS_DATA[4].swappables
       };
     }
@@ -2267,7 +2267,7 @@ function setupExperienceExplorer() {
     "Golconda Fort": {
       name: "Golconda Fort",
       cluster: "western-forts",
-      image: "https://images.unsplash.com/photo-1587974928442-77dc3e0dba72?auto=format&fit=crop&w=400&q=80",
+      image: "assets/places/golconda-fort.jpg",
       entry: "🎫 ₹25 Entry",
       dwell: "🕒 Dwell: 2.5 hrs",
       status: "🟢 Open Now • Closes 5:30 PM"
@@ -2323,7 +2323,7 @@ function setupExperienceExplorer() {
     "Qutb Shahi Tombs": {
       name: "Qutb Shahi Tombs",
       cluster: "western-forts",
-      image: "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=400&q=80",
+      image: "assets/places/qutb-shahi-tombs.jpg",
       entry: "🎫 ₹25 Entry",
       dwell: "🕒 Dwell: 2.0 hrs",
       status: "🟢 Open Now • Closes 6:30 PM"
@@ -2339,7 +2339,7 @@ function setupExperienceExplorer() {
     "Durgam Cheruvu Lake": {
       name: "Durgam Cheruvu Lake",
       cluster: "cyberabad",
-      image: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=400&q=80",
+      image: "assets/places/durgam-cheruvu.jpg",
       entry: "🎫 Free Entry",
       dwell: "🕒 Dwell: 1.5 hrs",
       status: "🟢 Open Now • Closes 8:00 PM"
@@ -2347,7 +2347,7 @@ function setupExperienceExplorer() {
     "Raidurg Skywalk": {
       name: "Raidurg Skywalk",
       cluster: "cyberabad",
-      image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=400&q=80",
+      image: "assets/places/raidurg-skywalk.jpg",
       entry: "🎫 Free Entry",
       dwell: "🕒 Dwell: 45 mins",
       status: "🟢 Open Now • Open 24 Hours"
@@ -2355,7 +2355,7 @@ function setupExperienceExplorer() {
     "Shilparamam Arts Village": {
       name: "Shilparamam Arts Village",
       cluster: "cyberabad",
-      image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=400&q=80",
+      image: "assets/places/shilparamam.jpg",
       entry: "🎫 ₹60 Entry",
       dwell: "🕒 Dwell: 2.5 hrs",
       status: "🟢 Open Now • Closes 8:30 PM"
@@ -2363,7 +2363,7 @@ function setupExperienceExplorer() {
     "Hussain Sagar Lake": {
       name: "Hussain Sagar Lake",
       cluster: "central-lakes",
-      image: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=400&q=80",
+      image: "assets/places/hussain-sagar-lake.jpg",
       entry: "🎫 ₹20 Boat Ride",
       dwell: "🕒 Dwell: 1.5 hrs",
       status: "🟢 Open Now • Closes 10:00 PM"
@@ -2371,7 +2371,7 @@ function setupExperienceExplorer() {
     "Birla Mandir": {
       name: "Birla Mandir",
       cluster: "central-lakes",
-      image: "https://images.unsplash.com/photo-1542314831-c6a4d275b28e?auto=format&fit=crop&w=400&q=80",
+      image: "assets/places/birla-mandir.jpg",
       entry: "🎫 Free Entry",
       dwell: "🕒 Dwell: 1.5 hrs",
       status: "🟢 Open Now • Closes 9:00 PM"
@@ -2379,7 +2379,7 @@ function setupExperienceExplorer() {
     "Maula Ali Hill": {
       name: "Maula Ali Hill",
       cluster: "central-lakes",
-      image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80",
+      image: "assets/places/maula-ali-hill.jpg",
       entry: "🎫 Free Entry",
       dwell: "🕒 Dwell: 2.0 hrs",
       status: "🟢 Open Now • Closes 8:30 PM"
@@ -2387,7 +2387,7 @@ function setupExperienceExplorer() {
     "Paigah Tombs": {
       name: "Paigah Tombs",
       cluster: "old-city",
-      image: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=400&q=80",
+      image: "assets/places/paigah-tombs.jpg",
       entry: "🎫 Free Entry",
       dwell: "🕒 Dwell: 1.0 hr",
       status: "🟢 Open Now • Closes 5:00 PM"
@@ -2499,7 +2499,7 @@ function setupExperienceExplorer() {
       name: "Western Forts & Royal Tombs",
       dayTitle: "Western Forts",
       subtitle: "Western Fort & Royal Tombs • 3.2 km Cluster",
-      nextStop: { name: "Durgam Cheruvu & Cable Bridge", eta: "~ 15 min away", image: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=200&q=80" },
+      nextStop: { name: "Durgam Cheruvu & Cable Bridge", eta: "~ 15 min away", image: "assets/places/durgam-cheruvu.jpg" },
       fallbackPlaces: ["Golconda Fort", "Qutb Shahi Tombs", "Taramati Baradari"],
       swappables: [
         { name: "Taramati Baradari", dwell: "1.5 hrs", price: "Free", reason: "Sunset music pavilion & acoustic architecture" },
@@ -2511,7 +2511,7 @@ function setupExperienceExplorer() {
       name: "Cyberabad Modern Corridor",
       dayTitle: "Cyberabad Corridor",
       subtitle: "Hitec City & Modern Cyberabad • 2.5 km Cluster",
-      nextStop: { name: "Hussain Sagar Lake", eta: "~ 18 min away", image: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=200&q=80" },
+      nextStop: { name: "Hussain Sagar Lake", eta: "~ 18 min away", image: "assets/places/hussain-sagar-lake.jpg" },
       fallbackPlaces: ["Durgam Cheruvu Lake", "Shilparamam Arts Village", "Raidurg Skywalk"],
       swappables: [
         { name: "Raidurg Skywalk", dwell: "45 mins", price: "Free", reason: "Elevated covered urban skywalk walkway" },

@@ -91,7 +91,7 @@ const PLACES_DATA = [
     rating: 4.4,
     reviews: "2.1k",
     desc: "Stately neoclassical mansion celebrated in William Dalrymple's 'White Mughals'.",
-    image: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=600&q=80"
+    image: "assets/places/british-residency.jpg"
   },
 
   // Cluster 2: Western Fort & Royal Tombs
@@ -111,7 +111,7 @@ const PLACES_DATA = [
     rating: 4.7,
     reviews: "22.5k",
     desc: "Legendary fortress capital renowned for diamond vaults, acoustic clap gates, and panoramic hill views.",
-    image: "https://images.unsplash.com/photo-1627894483216-2138af692e32?auto=format&fit=crop&w=600&q=80"
+    image: "assets/places/golconda-fort.jpg"
   },
   {
     id: 7,
@@ -129,7 +129,7 @@ const PLACES_DATA = [
     rating: 4.6,
     reviews: "8.4k",
     desc: "Magnificent domed tombs of the seven Golconda rulers set within restored landscaped gardens.",
-    image: "https://images.unsplash.com/photo-1596178065887-1198b6148b2b?auto=format&fit=crop&w=600&q=80"
+    image: "assets/places/qutb-shahi-tombs.jpg"
   },
 
   // Cluster 3: Central Lake & Tank Bund Promenade
@@ -149,7 +149,7 @@ const PLACES_DATA = [
     rating: 4.5,
     reviews: "14.3k",
     desc: "Heart-shaped historic lake featuring a monolithic 18-meter granite Buddha statue on Gibraltar Rock.",
-    image: "https://images.unsplash.com/photo-1571536802807-30451e3955d8?auto=format&fit=crop&w=600&q=80"
+    image: "assets/places/hussain-sagar-lake.jpg"
   },
   {
     id: 9,
@@ -167,7 +167,7 @@ const PLACES_DATA = [
     rating: 4.7,
     reviews: "16.9k",
     desc: "Pure white Rajasthani marble temple overlooking the twin cities from a 280-foot high granite ridge.",
-    image: "https://images.unsplash.com/photo-1605649487212-47bdab064df8?auto=format&fit=crop&w=600&q=80"
+    image: "assets/places/birla-mandir.jpg"
   },
   {
     id: 10,
@@ -185,7 +185,7 @@ const PLACES_DATA = [
     rating: 4.4,
     reviews: "4.5k",
     desc: "Elevated boardwalk with sunset seating, illuminated water vistas, and cycling paths.",
-    image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80"
+    image: "assets/places/lakefront-park.jpg"
   },
 
   // Cluster 4: Jubilee Hills Green Belt & Culture
@@ -205,7 +205,7 @@ const PLACES_DATA = [
     rating: 4.6,
     reviews: "7.1k",
     desc: "390-acre urban sanctuary with jungle trails, peacocks, and the heritage Chiran Palace precinct.",
-    image: "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=600&q=80"
+    image: "assets/places/kbr-national-park.jpg"
   },
   {
     id: 12,
@@ -223,7 +223,7 @@ const PLACES_DATA = [
     rating: 4.3,
     reviews: "1.8k",
     desc: "Quiet, modernist gallery showcasing paintings, sculptures, and installations from Indian artists.",
-    image: "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=600&q=80"
+    image: "assets/places/state-art-gallery.jpg"
   },
 
   // Cluster 5: Hitec City & Cyberabad Corridor
@@ -243,7 +243,7 @@ const PLACES_DATA = [
     rating: 4.6,
     reviews: "19.8k",
     desc: "Scenic granite-ringed lake crowned by India's longest extradosed stay-cable suspension bridge.",
-    image: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=600&q=80"
+    image: "assets/places/durgam-cheruvu.jpg"
   },
   {
     id: 14,
@@ -261,7 +261,7 @@ const PLACES_DATA = [
     rating: 4.4,
     reviews: "12.3k",
     desc: "Sprawling ethnic crafts enclave offering handlooms, terracotta pottery, and folk performances.",
-    image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=600&q=80"
+    image: "assets/places/shilparamam.jpg"
   },
   {
     id: 15,
@@ -279,7 +279,7 @@ const PLACES_DATA = [
     rating: 4.5,
     reviews: "3.4k",
     desc: "1 km climate-controlled elevated pedestrian highway connecting metro stations with futuristic plazas.",
-    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80"
+    image: "assets/places/raidurg-skywalk.jpg"
   },
 
   // Cluster 6: Gachibowli & Kondapur Boulders
@@ -299,7 +299,7 @@ const PLACES_DATA = [
     rating: 4.6,
     reviews: "5.7k",
     desc: "Prehistoric granite geological formations famous for gentle sunrise bouldering and skyline views.",
-    image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80"
+    image: "assets/places/khajaguda-boulders.jpg"
   },
   {
     id: 17,
@@ -317,7 +317,7 @@ const PLACES_DATA = [
     rating: 4.5,
     reviews: "26.1k",
     desc: "One of India's largest shopping malls featuring 8 floors of international retail and food courts.",
-    image: "https://images.unsplash.com/photo-1567449303078-57ad995bd301?auto=format&fit=crop&w=600&q=80"
+    image: "assets/places/sarath-city-mall.jpg"
   },
 
   // Cluster 7: Southern Heritage Outskirts
@@ -337,7 +337,7 @@ const PLACES_DATA = [
     rating: 4.5,
     reviews: "3.2k",
     desc: "Exquisite aristocratic tombs blending Indo-Saracenic, Mughal, and Greek architectural filigree.",
-    image: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=600&q=80"
+    image: "assets/places/paigah-tombs.jpg"
   },
   {
     id: 19,
@@ -355,7 +355,7 @@ const PLACES_DATA = [
     rating: 4.8,
     reviews: "6.9k",
     desc: "'Mirror of the Sky' palace built with Italian marble, Venetian chandeliers, and 101-seat dining table.",
-    image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=600&q=80"
+    image: "assets/places/taj-falaknuma-palace.jpg"
   },
 
   // Cluster 8: South-West Lakes & Shamshabad
@@ -393,7 +393,7 @@ const PLACES_DATA = [
     rating: 4.5,
     reviews: "4.8k",
     desc: "Manicured waterfront lawns, open-air amphitheater, and sunset viewpoints along historic Osman Sagar.",
-    image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80"
+    image: "assets/places/gandipet-eco-park.jpg"
   }
 ];
 
