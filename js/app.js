@@ -2395,7 +2395,7 @@ function setupExperienceExplorer() {
     "Ramoji Film City": {
       name: "Ramoji Film City",
       cluster: "outskirts",
-      image: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=400&q=80",
+      image: "assets/places/ramoji-film-city.jpg",
       entry: "🎫 ₹1,350 Entry",
       dwell: "🕒 Dwell: 6.0 hrs",
       status: "🟢 Open Now • Closes 5:30 PM"

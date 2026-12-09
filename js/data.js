@@ -223,7 +223,7 @@ const PLACES_DATA = [
     rating: 4.3,
     reviews: "1.8k",
     desc: "Quiet, modernist gallery showcasing paintings, sculptures, and installations from Indian artists.",
-    image: "assets/places/state-art-gallery.jpg"
+    image: "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=600&q=80"
   },
 
   // Cluster 5: Hitec City & Cyberabad Corridor
@@ -393,7 +393,7 @@ const PLACES_DATA = [
     rating: 4.5,
     reviews: "4.8k",
     desc: "Manicured waterfront lawns, open-air amphitheater, and sunset viewpoints along historic Osman Sagar.",
-    image: "assets/places/gandipet-eco-park.jpg"
+    image: "assets/places/gandipet-eco-park.png"
   }
 ];
 
