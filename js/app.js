@@ -26,6 +26,8 @@ let activeCalTarget = "arrival"; // "arrival" | "return"
 let activePlanDuration = 4; // Days calculated from Arrival and Return
 let currentPlanDynamic = "Solo";
 let currentPlanBudgetTier = "budget-friendly";
+let hasConfirmedTripDates = false;
+let hasSelectedBudget = false;
 
 function normalizeBudgetTier(tier) {
   if (!tier) return "budget-friendly";
@@ -58,60 +60,60 @@ const ITINERARY_DAYS_DATA = {
       {
         id: "day1-stop1",
         name: "Charminar & Laad Bazaar",
-        image: "https://images.unsplash.com/photo-1609137144813-7d9921338f24?auto=format&fit=crop&w=400&q=80",
-        entry: "🎫 ₹25 Entry",
+        image: "assets/places/charminar.jpg",
+        entry: "🎟️ ₹25 Entry",
         dwell: "🕒 Dwell: 1.5 hrs",
-        status: "🟢 Open Now • Closes 5:30 PM",
+        status: "Open Now • Closes 5:30 PM",
         skipped: false,
         foodBreak: {
-          title: "Feeling Hungry? (Within 500m)",
+          title: "Feeling Hungry?",
           options: [
             { name: "Nimrah Cafe", price: "₹50 – ₹100", img: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=150&q=80", desc: "Legendary Irani Chai & Osmania Biscuits" },
-            { name: "Hotel Shadab", price: "₹100 – ₹200", img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=150&q=80", desc: "Authentic Hyderabadi Dum Biryani" }
+            { name: "Shadab", price: "₹100 – ₹200", img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=150&q=80", desc: "Authentic Hyderabadi Dum Biryani" }
           ]
         }
       },
       {
         id: "day1-stop2",
         name: "Chowmahalla Palace",
-        image: "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=400&q=80",
-        entry: "🎫 ₹100 Entry",
-        dwell: "🕒 Dwell: 2.0 hrs",
-        status: "🟢 Open Now • Closes 5:00 PM",
+        image: "assets/places/chowmahalla-palace.jpg",
+        entry: "🎟️ ₹100 Entry",
+        dwell: "🕒 Dwell: 2 hrs",
+        status: "Open Now",
         skipped: false,
         foodBreak: {
-          title: "Feeling Hungry? (Within 500m)",
+          title: "Feeling Hungry?",
           options: [
-            { name: "Matwale Doodh Ghar", price: "₹60 – ₹110", img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=150&q=80", desc: "Special Thick Lassi & Kesar Falooda" },
-            { name: "Subhan Bakery", price: "₹80 – ₹150", img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=150&q=80", desc: "Fresh Osmania Biscuits & Plum Cakes" }
+            { name: "Subhan Bakery & Cafe", price: "₹60 – ₹120", img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=150&q=80", desc: "Fresh Osmania Biscuits, Plum Cake & Kadak Chai" },
+            { name: "Matwale Doodh Ghar", price: "₹40 – ₹90", img: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=150&q=80", desc: "Rich Malai Lassi & Pista Rabdi" }
           ]
         }
       },
       {
         id: "day1-stop3",
         name: "Laad Bazaar",
-        image: "https://images.unsplash.com/photo-1600100397608-f010f4438317?auto=format&fit=crop&w=400&q=80",
-        entry: "🎫 Free Entry",
-        dwell: "🕒 Dwell: 1.0 hr",
-        status: "🟢 Open Now • Closes 10:30 PM",
+        image: "assets/places/laad-bazaar.jpg",
+        entry: "🎟️ Free Entry",
+        dwell: "🕒 Dwell: 1 hr",
+        status: "Open Now • Closes 10:00 PM",
         skipped: false,
         foodBreak: {
-          title: "Feeling Hungry? (Within 500m)",
+          title: "Feeling Hungry?",
           options: [
-            { name: "Govind Dosa Bandi", price: "₹40 – ₹90", img: "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=150&q=80", desc: "Iconic Butter Tawa Dosa with Podi" },
-            { name: "Hameedi Confectioners", price: "₹70 – ₹160", img: "https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?auto=format&fit=crop&w=150&q=80", desc: "Royal Nizam-favored Jouzi Halwa" }
+            { name: "Govind Dosa Bandi", price: "₹40 – ₹90", img: "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=150&q=80", desc: "Butter Tawa Dosa with Podi Chutney" },
+            { name: "Famous Ice Cream Mozamjahi", price: "₹40 – ₹80", img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=150&q=80", desc: "Hand-churned Seasonal Fruit Ice Cream" }
           ]
         }
       }
     ],
     nextStop: {
-      name: "Golconda Fort",
-      eta: "~ 20 min away",
-      image: "https://images.unsplash.com/photo-1587974928442-77dc3e0dba72?auto=format&fit=crop&w=200&q=80"
+      name: "Chowmahalla Palace",
+      eta: "~ 10 min away • 850m",
+      image: "assets/places/chowmahalla-palace.jpg"
     },
     swappables: [
-      { name: "Mecca Masjid", meta: "Heritage • Faith • 300m away • Free Entry", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 45 mins", hours: "🟢 Open Now • Closes 9:00 PM", image: "https://images.unsplash.com/photo-1585123388867-3bfe6dd4bdbf?auto=format&fit=crop&w=400&q=80" },
-      { name: "Salar Jung Museum", meta: "World Art Museum • 800m away • ₹50 Entry", entry: "🎫 ₹50 Entry", dwell: "🕒 Dwell: 3.0 hrs", hours: "🟢 Open Now • Closes 5:00 PM", image: "https://images.unsplash.com/photo-1566127444979-b3d2b654e3d7?auto=format&fit=crop&w=400&q=80" },
+      { name: "Mecca Masjid", meta: "Heritage • Faith • 300m away • Free Entry", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 45 mins", hours: "🟢 Open Now • Closes 9:00 PM", image: "assets/places/mecca-masjid.jpg" },
+      { name: "Salar Jung Museum", meta: "World Art Museum • 800m away • ₹50 Entry", entry: "🎫 ₹50 Entry", dwell: "🕒 Dwell: 3.0 hrs", hours: "🟢 Open Now • Closes 5:00 PM", image: "assets/places/salar-jung-museum.jpg" },
       { name: "Badshahi Ashurkhana", meta: "Enamel Tilework • 900m away • Free Entry", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 45 mins", hours: "🟢 Open Now • Closes 7:00 PM", image: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=400&q=80" },
       { name: "British Residency (Koti)", meta: "Colonial Palladian Mansion • 1.2 km away", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 1.0 hr", hours: "🟢 Open Now • Closes 4:30 PM", image: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=400&q=80" }
     ]
@@ -172,9 +174,9 @@ const ITINERARY_DAYS_DATA = {
       }
     ],
     nextStop: {
-      name: "Durgam Cheruvu & Cable Bridge",
-      eta: "~ 15 min away",
-      image: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=200&q=80"
+      name: "Qutb Shahi Tombs",
+      eta: "~ 12 min away • 2.4 km",
+      image: "https://images.unsplash.com/photo-1596178065887-1198b6148b2b?auto=format&fit=crop&w=200&q=80"
     },
     swappables: [
       { name: "Hayat Bakshi Begum Mosque", meta: "Grand 17th-c. Mosque • 1 km away • Free", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 45 mins", hours: "🟢 Open Now • Closes 8:00 PM", image: "https://images.unsplash.com/photo-1585123388867-3bfe6dd4bdbf?auto=format&fit=crop&w=400&q=80" },
@@ -238,9 +240,9 @@ const ITINERARY_DAYS_DATA = {
       }
     ],
     nextStop: {
-      name: "Khajaguda Boulders (Sunset Point)",
-      eta: "~ 10 min away",
-      image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=200&q=80"
+      name: "Shilparamam Arts & Crafts Village",
+      eta: "~ 10 min away • 2.5 km",
+      image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=200&q=80"
     },
     swappables: [
       { name: "State Gallery of Art", meta: "Modern Indian Art • 1.5 km away • Free", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 1.0 hr", hours: "🟢 Open Now • Closes 7:00 PM", image: "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=400&q=80" },
@@ -304,9 +306,9 @@ const ITINERARY_DAYS_DATA = {
       }
     ],
     nextStop: {
-      name: "Tank Bund Heritage Walkway",
-      eta: "~ 5 min away",
-      image: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=200&q=80"
+      name: "Birla Mandir & Planetarium",
+      eta: "~ 10 min away • 2.0 km",
+      image: "https://images.unsplash.com/photo-1566127444979-b3d2b654e3d7?auto=format&fit=crop&w=200&q=80"
     },
     swappables: [
       { name: "Sanjeevaiah Park", meta: "Lakeside Rose & Rock Gardens • 1 km away", entry: "🎫 ₹20 Entry", dwell: "🕒 Dwell: 1.0 hr", hours: "🟢 Open Now • Closes 7:00 PM", image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=400&q=80" },
@@ -334,12 +336,29 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Render Day 1 and default Solo budget stays
   renderItineraryDay(1);
-  renderCuratedStays("Solo", "budget-friendly", "all");
+  renderCuratedStays("Solo", "budget-friendly");
 });
 
 // --------------------------------------------------------------------------
 // 1. Master Screen Routing Engine
 // --------------------------------------------------------------------------
+function validatePlanTripForm() {
+  const destVal = document.getElementById("input-destination-city")?.value?.trim() || "";
+  const arrText = document.getElementById("label-arrival-date")?.textContent?.trim() || "";
+  const retText = document.getElementById("label-return-date")?.textContent?.trim() || "";
+  const hasDates = hasConfirmedTripDates && arrText && arrText !== "Arrival Date" && retText && retText !== "Return Date";
+  const hasDynamic = Boolean(document.querySelector(".dynamic-option-card.active"));
+  const hasBudget = hasSelectedBudget && Boolean(document.querySelector(".subrange-tier-item.selected"));
+  const hasExperience = Boolean(document.querySelector(".experience-card-illustrated.active"));
+
+  if (!destVal || !hasDates || !hasDynamic || !hasBudget || !hasExperience) {
+    openModal("modal-details-required");
+    return false;
+  }
+
+  return true;
+}
+
 function setupScreenNavigation() {
   // Screen 1.0 (Dashboard) actions
   document.getElementById("btn-open-itinerary-home")?.addEventListener("click", () => {
@@ -360,6 +379,10 @@ function setupScreenNavigation() {
 
   // Screen 2.0 Generate CTA (Intelligent Dynamic Generator)
   document.getElementById("btn-generate-plan-submit")?.addEventListener("click", () => {
+    if (!validatePlanTripForm()) {
+      return;
+    }
+
     // 1. Synchronize live user selections from Screen 2.0
     const dynamicCard = document.querySelector(".dynamic-option-card.active");
     if (dynamicCard) currentPlanDynamic = normalizeTravelDynamic(dynamicCard.dataset.dyn);
@@ -397,6 +420,18 @@ function setupScreenNavigation() {
   // Screen 5.0 Back button (leads back to Screen 2.0)
   document.getElementById("btn-back-exp-to-plan")?.addEventListener("click", () => {
     switchAppScreen("screen-plan-trip");
+  });
+
+  // Screen 6.0 (Saved Itinerary) Navigation
+  document.getElementById("btn-back-saved-to-home")?.addEventListener("click", () => {
+    switchAppScreen("screen-dashboard");
+    setActiveBottomTab("home");
+  });
+
+  document.getElementById("btn-launch-live-itin-from-saved")?.addEventListener("click", () => {
+    switchAppScreen("screen-itinerary");
+    setActiveBottomTab("itinerary");
+    renderItineraryDay(1);
   });
 }
 
@@ -621,6 +656,7 @@ function renderCalendarDays() {
 window.confirmCalendarDates = function() {
   document.getElementById("label-arrival-date").textContent = formatDateDisplay(calArrivalDate);
   document.getElementById("label-return-date").textContent = formatDateDisplay(calReturnDate);
+  hasConfirmedTripDates = true;
   activePlanDuration = Math.min(4, Math.max(1, Math.round((calReturnDate - calArrivalDate) / (1000 * 60 * 60 * 24)) + 1));
   renderCuratedStays(currentPlanDynamic, currentPlanBudgetTier);
   closeModal("modal-date-picker");
@@ -682,6 +718,7 @@ function setupBudgetAccordions() {
           const firstSub = card.querySelector(".subrange-tier-item");
           if (firstSub) firstSub.classList.add("selected");
         }
+        hasSelectedBudget = true;
         renderCuratedStays(currentPlanDynamic, currentPlanBudgetTier);
       }
     });
@@ -694,6 +731,7 @@ function setupBudgetAccordions() {
         document.querySelectorAll(".budget-tier-expand-card").forEach(c => c.classList.remove("open"));
         card.classList.add("open");
         currentPlanBudgetTier = normalizeBudgetTier(card.dataset.tier);
+        hasSelectedBudget = true;
         renderCuratedStays(currentPlanDynamic, currentPlanBudgetTier);
       });
     });
@@ -714,10 +752,9 @@ function setupBottomTabsNavigation() {
       } else if (navTarget === "itinerary") {
         switchAppScreen("screen-itinerary");
         renderItineraryDay(currentActiveDay);
-      } else if (navTarget === "explore") {
-        switchAppScreen("screen-experience-explorer");
       } else if (navTarget === "saved") {
-        alert("📁 Saved Itineraries: You have 1 active trip and 2 saved offline day passes.");
+        switchAppScreen("screen-saved-itinerary");
+        renderSavedItinerary();
       }
     });
   });
@@ -773,9 +810,8 @@ function generateIntelligentItinerary() {
     staysSub.textContent = "Find the best stays nearby";
   }
 
-  // Render Curated Stays dynamically proportionate to user's daily budget & dynamic
-  renderCuratedStays(currentPlanDynamic, currentPlanBudgetTier, "all");
-  document.querySelectorAll(".stay-filter-chip").forEach(c => c.classList.toggle("active", c.dataset.stayTier === "all"));
+  // Render Curated Stays dynamically proportionate to user's daily budget & dynamic & duration
+  renderCuratedStays(currentPlanDynamic, currentPlanBudgetTier);
 
   // Update Screen 1.0 (Dashboard Ongoing Trip)
   const homeOngoingTitle = document.querySelector(".ongoing-trip-title");
@@ -789,18 +825,159 @@ function generateIntelligentItinerary() {
   renderItineraryDay(1);
 }
 
-function applyStaysTierFilter(tier) {
-  document.querySelectorAll(".stay-filter-chip").forEach(chip => {
-    chip.classList.toggle("active", chip.dataset.stayTier === tier);
-  });
-  document.querySelectorAll(".stay-listing-card").forEach(card => {
-    if (tier === "all" || card.dataset.stayTier === tier) {
-      card.style.display = "block";
-    } else {
-      card.style.display = "none";
-    }
-  });
+// Master Featured Stays Exactly Matching Reference Screen 4.0 (media_1795496755533_35d05810.jpg)
+const FEATURED_STAYS_REFERENCE = [
+  {
+    name: "Zostel Hyderabad",
+    location: "Old City, Abids • 2.2 km from Charminar",
+    rating: "4.6",
+    amenities: ["🛏️ Dorms & Rooms", "📶 Free Wi-Fi", "🍽️ Cafe On-Site", "🍃 Eco-Friendly"],
+    price: "₹799",
+    image: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=600&q=80",
+    tier: "budget"
+  },
+  {
+    name: "Hotel Name",
+    location: "Hitech City • 4.4 km from Charminar",
+    rating: "4.4",
+    amenities: ["❄️ AC Rooms", "🏊 Swimming Pool", "🍽️ In-Room Dining", "📶 Free Wi-Fi"],
+    price: "₹1,999",
+    image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=600&q=80",
+    tier: "premium"
+  },
+  {
+    name: "Taj Falaknuma Palace",
+    location: "Falaknuma • 7.1 km from Charminar",
+    rating: "4.8",
+    amenities: ["👑 Luxury Stay", "🏛️ Heritage Property", "🍽️ Fine Dining", "💆 Spa & Wellness"],
+    price: "₹12,999",
+    image: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=600&q=80",
+    tier: "exclusive"
+  }
+];
+
+function getAmenitySvg(text) {
+  const t = text.toLowerCase();
+  if (t.includes("wi-fi") || t.includes("wifi") || t.includes("internet")) {
+    return `<svg class="amenity-svg-icon" viewBox="0 0 24 24" width="12" height="12" fill="#A8A09A" aria-hidden="true"><path d="M12 4c-4.97 0-9.49 2.02-12.73 5.27l2.12 2.12C4.1 8.67 7.84 7 12 7s7.9 1.67 10.61 4.39l2.12-2.12C21.49 6.02 16.97 4 12 4zm0 6c-3.31 0-6.32 1.35-8.49 3.51l2.12 2.12C7.26 14.01 9.49 13 12 13s4.74 1.01 6.37 2.63l2.12-2.12C18.32 11.35 15.31 10 12 10zm0 6c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>`;
+  } else if (t.includes("cafe") || t.includes("chai") || t.includes("tea") || t.includes("coffee") || t.includes("espresso")) {
+    return `<svg class="amenity-svg-icon" viewBox="0 0 24 24" width="12" height="12" fill="#A8A09A" aria-hidden="true"><path d="M20 3H4v10c0 2.21 1.79 4 4 4h6c2.21 0 4-1.79 4-4v-3h2c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 5h-2V5h2v3zM2 21h18v-2H2v2z"/></svg>`;
+  } else if (t.includes("eco") || t.includes("green") || t.includes("garden") || t.includes("courtyard") || t.includes("nature") || t.includes("lawn")) {
+    return `<svg class="amenity-svg-icon" viewBox="0 0 24 24" width="12" height="12" fill="#A8A09A" aria-hidden="true"><path d="M12.44 2.56a1 1 0 0 0-1.07-.23C6.73 4.15 3.5 8.78 3.5 14c0 4.69 3.81 8.5 8.5 8.5 5.22 0 9.85-3.23 11.67-7.87a1 1 0 0 0-.23-1.07L12.44 2.56zM12 20.5c-3.59 0-6.5-2.91-6.5-6.5 0-3.32 1.94-6.31 4.93-7.66l9.23 9.23c-1.35 2.99-4.34 4.93-7.66 4.93z"/></svg>`;
+  } else if (t.includes("lock") || t.includes("safe") || t.includes("luggage") || t.includes("storage") || t.includes("security")) {
+    return `<svg class="amenity-svg-icon" viewBox="0 0 24 24" width="12" height="12" fill="#A8A09A" aria-hidden="true"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6zm3 10c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>`;
+  } else if (t.includes("ac") || t.includes("climate") || t.includes("air condition")) {
+    return `<svg class="amenity-svg-icon" viewBox="0 0 24 24" width="12" height="12" fill="#A8A09A" aria-hidden="true"><path d="M22 11h-4.17l2.58-2.59-1.42-1.41-3.67 3.68c-.23-.27-.51-.5-.83-.68V6.5l2.79-2.79-1.41-1.42L13 5.17V2h-2v3.17L8.12 2.29 6.71 3.71 9.5 6.5v3.5c-.32.18-.6.41-.83.68L5 7 3.59 8.41 6.17 11H2v2h4.17l-2.58 2.59 1.41 1.41 3.68-3.67c.22.26.5.49.82.67v3.5l-2.79 2.79 1.41 1.42L11 18.83V22h2v-3.17l2.88 2.88 1.41-1.41-2.79-2.8v-3.5c.32-.18.6-.41.83-.68l3.67 3.68 1.41-1.41L17.83 13H22v-2z"/></svg>`;
+  } else if (t.includes("pool") || t.includes("swim") || t.includes("jacuzzi") || t.includes("plunge")) {
+    return `<svg class="amenity-svg-icon" viewBox="0 0 24 24" width="12" height="12" fill="#A8A09A" aria-hidden="true"><path d="M22 18c-1.25 0-2.45-.29-3.53-.84l-.47-.24-.47.24C16.45 17.71 15.25 18 14 18s-2.45-.29-3.53-.84l-.47-.24-.47.24C8.45 17.71 7.25 18 6 18s-2.45-.29-3.53-.84l-.47-.24V14.5l.47.24C3.55 15.29 4.75 15.58 6 15.58s2.45-.29 3.53-.84l.47-.24.47.24c1.08.55 2.28.84 3.53.84v2.42zM12 9c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3z"/></svg>`;
+  } else if (t.includes("dining") || t.includes("food") || t.includes("restaurant") || t.includes("bistro") || t.includes("breakfast") || t.includes("kitchen") || t.includes("chef") || t.includes("banquet") || t.includes("brunch") || t.includes("buffet") || t.includes("room service")) {
+    return `<svg class="amenity-svg-icon" viewBox="0 0 24 24" width="12" height="12" fill="#A8A09A" aria-hidden="true"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/></svg>`;
+  } else if (t.includes("spa") || t.includes("wellness") || t.includes("massage")) {
+    return `<svg class="amenity-svg-icon" viewBox="0 0 24 24" width="12" height="12" fill="#A8A09A" aria-hidden="true"><path d="M12 2c-1.1 2.3-2.5 5-2.5 7.5 0 2.2 1.1 3.5 2.5 3.5s2.5-1.3 2.5-3.5C14.5 7 13.1 4.3 12 2zm6.2 5.3c-.9 1-2.4 2.2-4.2 3.1 1.2 1.6 1.8 3.1 1.8 4.6 0 2.5-1.6 4-3.8 4s-3.8-1.5-3.8-4c0-1.5.6-3 1.8-4.6-1.8-.9-3.3-2.1-4.2-3.1-1.3 1.8-2 3.9-2 6.1 0 4.4 3.6 8 8 8s8-3.6 8-8c0-2.2-.7-4.3-2-6.1z"/></svg>`;
+  } else if (t.includes("parking") || t.includes("car") || t.includes("chauffeur") || t.includes("valet") || t.includes("tour") || t.includes("travel") || t.includes("taxi")) {
+    return `<svg class="amenity-svg-icon" viewBox="0 0 24 24" width="12" height="12" fill="#A8A09A" aria-hidden="true"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg>`;
+  } else if (t.includes("shower") || t.includes("water") || t.includes("bath") || t.includes("geyser")) {
+    return `<svg class="amenity-svg-icon" viewBox="0 0 24 24" width="12" height="12" fill="#A8A09A" aria-hidden="true"><path d="M12 2C8.7 2 6 4.7 6 8v1h12V8c0-3.3-2.7-6-6-6zm0 10c-.55 0-1 .45-1 1v7c0 .55.45 1 1 1s1-.45 1-1v-7c0-.55-.45-1-1-1zm-4 2c-.55 0-1 .45-1 1v5c0 .55.45 1 1 1s1-.45 1-1v-5c0-.55-.45-1-1-1zm8 0c-.55 0-1 .45-1 1v5c0 .55.45 1 1 1s1-.45 1-1v-5c0-.55-.45-1-1-1z"/></svg>`;
+  } else if (t.includes("royal") || t.includes("luxury") || t.includes("palace") || t.includes("heritage") || t.includes("nizam") || t.includes("king") || t.includes("queen")) {
+    return `<svg class="amenity-svg-icon" viewBox="0 0 24 24" width="12" height="12" fill="#A8A09A" aria-hidden="true"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .55-.45 1-1 1H6c-.55 0-1-.45-1-1v-1h14v1z"/></svg>`;
+  } else if (t.includes("dorm") || t.includes("room") || t.includes("bed") || t.includes("pod") || t.includes("capsule") || t.includes("bunk") || t.includes("suite") || t.includes("unit") || t.includes("stay")) {
+    return `<svg class="amenity-svg-icon" viewBox="0 0 24 24" width="12" height="12" fill="#A8A09A" aria-hidden="true"><path d="M20 9.5V7c0-1.1-.9-2-2-2H6c-1.1 0-2 .9-2 2v2.5C2.8 10.1 2 11.2 2 12.5V17h2v2h2v-2h12v2h2v-2h2v-4.5c0-1.3-.8-2.4-2-3zm-11-2.5h3v2H9V7zm4 0h3v2h-3V7zM4 14v-1.5c0-.8.7-1.5 1.5-1.5h13c.8 0 1.5.7 1.5 1.5V14H4z"/></svg>`;
+  }
+  return `<svg class="amenity-svg-icon" viewBox="0 0 24 24" width="12" height="12" fill="#A8A09A" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/></svg>`;
 }
+
+window.renderCuratedStays = function(travelDynamic = currentPlanDynamic, budgetTier = currentPlanBudgetTier) {
+  const normDyn = normalizeTravelDynamic(travelDynamic);
+  const normTier = normalizeBudgetTier(budgetTier);
+
+  const container = document.getElementById("stays-feed-container");
+  if (!container) return;
+  container.innerHTML = "";
+
+  // Calculate nights from user's selected trip dates
+  const diffDays = Math.round((calReturnDate.getTime() - calArrivalDate.getTime()) / (1000 * 60 * 60 * 24));
+  const nights = Math.max(1, diffDays);
+
+  let staysToShow = [];
+
+  // Dynamically populate stays tailored strictly to user's selected budget tier and travel dynamic
+  if (normTier === "budget-friendly") {
+    const refStay = FEATURED_STAYS_REFERENCE.find(s => s.tier === "budget");
+    if (refStay) staysToShow.push(refStay);
+    const budgetCatalog = DYNAMIC_STAYS_CATALOG["budget-friendly"]?.[normDyn] || [];
+    budgetCatalog.forEach(s => {
+      if (!staysToShow.find(item => item.name === s.name)) staysToShow.push(s);
+    });
+  } else if (normTier === "premium") {
+    const refStay = FEATURED_STAYS_REFERENCE.find(s => s.tier === "premium");
+    if (refStay) staysToShow.push(refStay);
+    const premCatalog = DYNAMIC_STAYS_CATALOG["premium"]?.[normDyn] || [];
+    premCatalog.forEach(s => {
+      if (!staysToShow.find(item => item.name === s.name)) staysToShow.push(s);
+    });
+  } else {
+    // Luxury / Exclusive
+    const refStay = FEATURED_STAYS_REFERENCE.find(s => s.tier === "exclusive");
+    if (refStay) staysToShow.push(refStay);
+    const luxCatalog = (DYNAMIC_STAYS_CATALOG["luxury"] || DYNAMIC_STAYS_CATALOG["exclusive"])?.[normDyn] || [];
+    luxCatalog.forEach(s => {
+      if (!staysToShow.find(item => item.name === s.name)) staysToShow.push(s);
+    });
+  }
+
+  staysToShow.forEach(stay => {
+    const card = document.createElement("div");
+    card.className = "stay-listing-card";
+    card.dataset.stayTier = stay.tier;
+
+    // Clean location: extract primary locality name, strip distances and metro text
+    const cleanLocation = (stay.location || "").split("•")[0].trim().replace(/^[📍\s]+/, "");
+
+    // Clean amenities: single-colored #A8A09A vector SVG + label without emoji
+    const chipsHtml = stay.amenities.map(a => {
+      const cleanLabel = a.replace(/^[^\w\s&–-]+/, '').trim();
+      return `<span class="amenity-chip">${getAmenitySvg(cleanLabel)}<span>${cleanLabel}</span></span>`;
+    }).join("");
+
+    card.innerHTML = `
+      <div class="stay-photo-slider-box">
+        <img src="${stay.image}" alt="${stay.name}" class="stay-photo-slider-img" />
+        <div class="stay-dots-indicator">
+          <span class="stay-dot active"></span>
+          <span class="stay-dot"></span>
+          <span class="stay-dot"></span>
+          <span class="stay-dot"></span>
+          <span class="stay-dot"></span>
+          <span class="stay-dot"></span>
+        </div>
+      </div>
+      <div class="stay-card-info-col">
+        <div class="stay-card-top-row">
+          <h2 class="stay-name-title">${stay.name}</h2>
+          <div class="stay-rating-badge">★ ${stay.rating}</div>
+        </div>
+        <div class="stay-location-sub">
+          ${cleanLocation}
+        </div>
+        <div class="stay-amenities-2x2-grid">
+          ${chipsHtml}
+        </div>
+        <div class="stay-footer-row">
+          <div class="stay-price-group">
+            <div class="stay-price-main-line">
+              <span class="stay-price-bold">${stay.price}</span>
+              <span class="stay-price-sub"> / night</span>
+            </div>
+          </div>
+          <button class="btn-stay-details-cta" onclick="alert('Viewing verified booking details for ${stay.name} (${stay.price}/night).')">
+            View Details →
+          </button>
+        </div>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+};
 
 function buildCustomItinerary(travelDynamic, budgetTier, durationDays) {
   const normDyn = normalizeTravelDynamic(travelDynamic);
@@ -889,21 +1066,21 @@ function buildCustomItinerary(travelDynamic, budgetTier, durationDays) {
       let stops = [];
       if (normDyn === "Solo") {
         stops = [
-          { id: "day1-stop1", name: "Charminar & Laad Bazaar", image: "https://images.unsplash.com/photo-1609137144813-7d9921338f24?auto=format&fit=crop&w=400&q=80", entry: "🎫 ₹25 Entry", dwell: "🕒 Dwell: 1.5 hrs", status: "🟢 Open Now • Closes 5:30 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[1]] } },
-          { id: "day1-stop2", name: "Chowmahalla Palace", image: "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=400&q=80", entry: "🎫 ₹100 Entry", dwell: "🕒 Dwell: 2.0 hrs", status: "🟢 Open Now • Closes 5:00 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[1], foods[2]] } },
-          { id: "day1-stop3", name: "Mecca Masjid", image: "https://images.unsplash.com/photo-1585123388867-3bfe6dd4bdbf?auto=format&fit=crop&w=400&q=80", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 45 mins", status: "🟢 Open Now • Closes 9:00 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[2]] } }
+          { id: "day1-stop1", name: "Charminar & Laad Bazaar", image: "assets/places/charminar.jpg", entry: "🎟️ ₹25 Entry", dwell: "🕒 Dwell: 1.5 hrs", status: "Open Now • Closes 5:30 PM", skipped: false, foodBreak: { title: "Feeling Hungry?", options: [foods[0], foods[1]] } },
+          { id: "day1-stop2", name: "Chowmahalla Palace", image: "assets/places/chowmahalla-palace.jpg", entry: "🎟️ ₹100 Entry", dwell: "🕒 Dwell: 2 hrs", status: "Open Now", skipped: false, foodBreak: { title: "Feeling Hungry?", options: [foods[1], foods[2] || foods[0]] } },
+          { id: "day1-stop3", name: "Laad Bazaar", image: "assets/places/laad-bazaar.jpg", entry: "🎟️ Free Entry", dwell: "🕒 Dwell: 1 hr", status: "Open Now • Closes 10:00 PM", skipped: false, foodBreak: { title: "Feeling Hungry?", options: [foods[2] || foods[0], foods[1]] } }
         ];
       } else if (normDyn === "Duo") {
         stops = [
-          { id: "day1-stop1", name: "Charminar & Clock Tower", image: "https://images.unsplash.com/photo-1609137144813-7d9921338f24?auto=format&fit=crop&w=400&q=80", entry: "🎫 ₹25 Entry", dwell: "🕒 Dwell: 1.5 hrs", status: "🟢 Open Now • Closes 5:30 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[1]] } },
-          { id: "day1-stop2", name: "Chowmahalla Palace Gardens", image: "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=400&q=80", entry: "🎫 ₹100 Entry", dwell: "🕒 Dwell: 2.0 hrs", status: "🟢 Open Now • Closes 5:00 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[1], foods[2]] } },
-          { id: "day1-stop3", name: "Laad Bazaar Sunset Stroll", image: "https://images.unsplash.com/photo-1600100397608-f010f4438317?auto=format&fit=crop&w=400&q=80", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 1.5 hrs", status: "🟢 Open Now • Closes 10:30 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[2]] } }
+          { id: "day1-stop1", name: "Charminar & Clock Tower", image: "assets/places/charminar.jpg", entry: "🎟️ ₹25 Entry", dwell: "🕒 Dwell: 1.5 hrs", status: "Open Now • Closes 5:30 PM", skipped: false, foodBreak: { title: "Feeling Hungry?", options: [foods[0], foods[1]] } },
+          { id: "day1-stop2", name: "Chowmahalla Palace Gardens", image: "assets/places/chowmahalla-palace.jpg", entry: "🎟️ ₹100 Entry", dwell: "🕒 Dwell: 2 hrs", status: "Open Now", skipped: false, foodBreak: { title: "Feeling Hungry?", options: [foods[1], foods[2] || foods[0]] } },
+          { id: "day1-stop3", name: "Laad Bazaar Sunset Stroll", image: "assets/places/laad-bazaar.jpg", entry: "🎟️ Free Entry", dwell: "🕒 Dwell: 1 hr", status: "Open Now • Closes 10:00 PM", skipped: false, foodBreak: { title: "Feeling Hungry?", options: [foods[2] || foods[0], foods[1]] } }
         ];
       } else {
         stops = [
-          { id: "day1-stop1", name: "Chowmahalla Palace & Vintage Cars", image: "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=400&q=80", entry: "🎫 ₹100 Entry", dwell: "🕒 Dwell: 2.0 hrs", status: "🟢 Open Now • Closes 5:00 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[1]] } },
-          { id: "day1-stop2", name: "Salar Jung Museum", image: "https://images.unsplash.com/photo-1566127444979-b3d2b654e3d7?auto=format&fit=crop&w=400&q=80", entry: "🎫 ₹50 Entry", dwell: "🕒 Dwell: 2.5 hrs", status: "🟢 Open Now • Closes 5:00 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[1], foods[2]] } },
-          { id: "day1-stop3", name: "Charminar Monument", image: "https://images.unsplash.com/photo-1609137144813-7d9921338f24?auto=format&fit=crop&w=400&q=80", entry: "🎫 ₹25 Entry", dwell: "🕒 Dwell: 1.0 hr", status: "🟢 Open Now • Closes 5:30 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[2]] } }
+          { id: "day1-stop1", name: "Chowmahalla Palace & Vintage Cars", image: "assets/places/chowmahalla-palace.jpg", entry: "🎟️ ₹100 Entry", dwell: "🕒 Dwell: 2 hrs", status: "Open Now", skipped: false, foodBreak: { title: "Feeling Hungry?", options: [foods[0], foods[1]] } },
+          { id: "day1-stop2", name: "Salar Jung Museum", image: "assets/places/salar-jung-museum.jpg", entry: "🎟️ ₹50 Entry", dwell: "🕒 Dwell: 2.5 hrs", status: "Open Now • Closes 5:00 PM", skipped: false, foodBreak: { title: "Feeling Hungry?", options: [foods[1], foods[2] || foods[0]] } },
+          { id: "day1-stop3", name: "Charminar & Laad Bazaar", image: "assets/places/charminar.jpg", entry: "🎟️ ₹25 Entry", dwell: "🕒 Dwell: 1 hr", status: "Open Now • Closes 10:00 PM", skipped: false, foodBreak: { title: "Feeling Hungry?", options: [foods[2] || foods[0], foods[1]] } }
         ];
       }
       result[1] = {
@@ -912,7 +1089,7 @@ function buildCustomItinerary(travelDynamic, budgetTier, durationDays) {
         clusterName: "Old City Heritage Core",
         subtitle: "Old City Heritage Cluster • 1.8 km Cluster",
         stops: stops,
-        nextStop: { name: "Golconda Fort", eta: "~ 20 min away", image: "https://images.unsplash.com/photo-1587974928442-77dc3e0dba72?auto=format&fit=crop&w=200&q=80" },
+        nextStop: { name: "Chowmahalla Palace", eta: "~ 10 min away • 850m", image: "assets/places/chowmahalla-palace.jpg" },
         swappables: ITINERARY_DAYS_DATA[1].swappables
       };
     } else if (d === 2) {
@@ -920,20 +1097,20 @@ function buildCustomItinerary(travelDynamic, budgetTier, durationDays) {
       if (normDyn === "Solo") {
         stops = [
           { id: "day2-stop1", name: "Golconda Fort Citadel Trek", image: "https://images.unsplash.com/photo-1627894483216-2138af692e32?auto=format&fit=crop&w=400&q=80", entry: "🎫 ₹25 Entry", dwell: "🕒 Dwell: 3.0 hrs", status: "🟢 Open Now • Closes 5:30 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[1]] } },
-          { id: "day2-stop2", name: "Qutb Shahi Tombs", image: "https://images.unsplash.com/photo-1596178065887-1198b6148b2b?auto=format&fit=crop&w=400&q=80", entry: "🎫 ₹25 Entry", dwell: "🕒 Dwell: 2.0 hrs", status: "🟢 Open Now • Closes 6:30 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[1], foods[2]] } },
-          { id: "day2-stop3", name: "Taramati Baradari", image: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=400&q=80", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 1.5 hrs", status: "🟢 Open Now • Closes 6:00 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[2]] } }
+          { id: "day2-stop2", name: "Qutb Shahi Tombs", image: "https://images.unsplash.com/photo-1596178065887-1198b6148b2b?auto=format&fit=crop&w=400&q=80", entry: "🎫 ₹25 Entry", dwell: "🕒 Dwell: 2.0 hrs", status: "🟢 Open Now • Closes 6:30 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[1], foods[2] || foods[0]] } },
+          { id: "day2-stop3", name: "Taramati Baradari", image: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=400&q=80", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 1.5 hrs", status: "🟢 Open Now • Closes 6:00 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[2] || foods[1]] } }
         ];
       } else if (normDyn === "Duo") {
         stops = [
           { id: "day2-stop1", name: "Taramati Baradari Sunset Pavilion", image: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=400&q=80", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 1.5 hrs", status: "🟢 Open Now • Closes 6:00 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[1]] } },
-          { id: "day2-stop2", name: "Qutb Shahi Tombs Heritage Garden", image: "https://images.unsplash.com/photo-1596178065887-1198b6148b2b?auto=format&fit=crop&w=400&q=80", entry: "🎫 ₹25 Entry", dwell: "🕒 Dwell: 2.0 hrs", status: "🟢 Open Now • Closes 6:30 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[1], foods[2]] } },
-          { id: "day2-stop3", name: "Golconda Fort Scenic Outlook", image: "https://images.unsplash.com/photo-1627894483216-2138af692e32?auto=format&fit=crop&w=400&q=80", entry: "🎫 ₹25 Entry", dwell: "🕒 Dwell: 2.0 hrs", status: "🟢 Open Now • Closes 5:30 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[2]] } }
+          { id: "day2-stop2", name: "Qutb Shahi Tombs Heritage Garden", image: "https://images.unsplash.com/photo-1596178065887-1198b6148b2b?auto=format&fit=crop&w=400&q=80", entry: "🎫 ₹25 Entry", dwell: "🕒 Dwell: 2.0 hrs", status: "🟢 Open Now • Closes 6:30 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[1], foods[2] || foods[0]] } },
+          { id: "day2-stop3", name: "Golconda Fort Scenic Outlook", image: "https://images.unsplash.com/photo-1627894483216-2138af692e32?auto=format&fit=crop&w=400&q=80", entry: "🎫 ₹25 Entry", dwell: "🕒 Dwell: 2.0 hrs", status: "🟢 Open Now • Closes 5:30 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[2] || foods[1]] } }
         ];
       } else {
         stops = [
           { id: "day2-stop1", name: "Golconda Fort & Royal Tombs", image: "https://images.unsplash.com/photo-1627894483216-2138af692e32?auto=format&fit=crop&w=400&q=80", entry: "🎫 ₹25 Entry", dwell: "🕒 Dwell: 2.5 hrs", status: "🟢 Open Now • Closes 5:30 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[1]] } },
-          { id: "day2-stop2", name: "Qutb Shahi Tombs Serene Grounds", image: "https://images.unsplash.com/photo-1596178065887-1198b6148b2b?auto=format&fit=crop&w=400&q=80", entry: "🎫 ₹25 Entry", dwell: "🕒 Dwell: 2.0 hrs", status: "🟢 Open Now • Closes 6:30 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[1], foods[2]] } },
-          { id: "day2-stop3", name: "Taramati Baradari", image: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=400&q=80", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 1.5 hrs", status: "🟢 Open Now • Closes 6:00 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[2]] } }
+          { id: "day2-stop2", name: "Qutb Shahi Tombs Serene Grounds", image: "https://images.unsplash.com/photo-1596178065887-1198b6148b2b?auto=format&fit=crop&w=400&q=80", entry: "🎫 ₹25 Entry", dwell: "🕒 Dwell: 2.0 hrs", status: "🟢 Open Now • Closes 6:30 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[1], foods[2] || foods[0]] } },
+          { id: "day2-stop3", name: "Taramati Baradari", image: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=400&q=80", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 1.5 hrs", status: "🟢 Open Now • Closes 6:00 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[2] || foods[1]] } }
         ];
       }
       result[2] = {
@@ -942,7 +1119,7 @@ function buildCustomItinerary(travelDynamic, budgetTier, durationDays) {
         clusterName: "Western Fort & Royal Tombs",
         subtitle: "Western Fort & Royal Tombs • 3.2 km Cluster",
         stops: stops,
-        nextStop: { name: "Durgam Cheruvu & Cable Bridge", eta: "~ 15 min away", image: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=200&q=80" },
+        nextStop: { name: "Qutb Shahi Tombs", eta: "~ 12 min away • 2.4 km", image: "https://images.unsplash.com/photo-1596178065887-1198b6148b2b?auto=format&fit=crop&w=200&q=80" },
         swappables: ITINERARY_DAYS_DATA[2].swappables
       };
     } else if (d === 3) {
@@ -950,20 +1127,20 @@ function buildCustomItinerary(travelDynamic, budgetTier, durationDays) {
       if (normDyn === "Solo") {
         stops = [
           { id: "day3-stop1", name: "Durgam Cheruvu Walkway & Cable Bridge", image: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=400&q=80", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 2.0 hrs", status: "🟢 Open Now • Closes 8:00 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[1]] } },
-          { id: "day3-stop2", name: "Shilparamam Craft Village", image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=400&q=80", entry: "🎫 ₹60 Entry", dwell: "🕒 Dwell: 2.5 hrs", status: "🟢 Open Now • Closes 8:30 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[1], foods[2]] } },
-          { id: "day3-stop3", name: "Raidurg Skywalk & Knowledge City", image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=400&q=80", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 1.0 hr", status: "🟢 Open Now • Open 24 Hours", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[2]] } }
+          { id: "day3-stop2", name: "Shilparamam Craft Village", image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=400&q=80", entry: "🎫 ₹60 Entry", dwell: "🕒 Dwell: 2.5 hrs", status: "🟢 Open Now • Closes 8:30 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[1], foods[2] || foods[0]] } },
+          { id: "day3-stop3", name: "Raidurg Skywalk & Knowledge City", image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=400&q=80", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 1.0 hr", status: "🟢 Open Now • Open 24 Hours", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[2] || foods[1]] } }
         ];
       } else if (normDyn === "Duo") {
         stops = [
           { id: "day3-stop1", name: "Durgam Cheruvu Lake Promenade", image: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=400&q=80", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 2.0 hrs", status: "🟢 Open Now • Closes 8:00 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[1]] } },
-          { id: "day3-stop2", name: "Inorbit Lake Terrace", image: "https://images.unsplash.com/photo-1567449303078-57ad995bd301?auto=format&fit=crop&w=400&q=80", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 1.5 hrs", status: "🟢 Open Now • Closes 10:00 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[1], foods[2]] } },
-          { id: "day3-stop3", name: "Raidurg Skywalk Illumination", image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=400&q=80", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 1.0 hr", status: "🟢 Open Now • Open 24 Hours", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[2]] } }
+          { id: "day3-stop2", name: "Inorbit Lake Terrace", image: "https://images.unsplash.com/photo-1567449303078-57ad995bd301?auto=format&fit=crop&w=400&q=80", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 1.5 hrs", status: "🟢 Open Now • Closes 10:00 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[1], foods[2] || foods[0]] } },
+          { id: "day3-stop3", name: "Raidurg Skywalk Illumination", image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=400&q=80", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 1.0 hr", status: "🟢 Open Now • Open 24 Hours", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[2] || foods[1]] } }
         ];
       } else {
         stops = [
           { id: "day3-stop1", name: "Shilparamam Arts & Crafts Village", image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=400&q=80", entry: "🎫 ₹60 Entry", dwell: "🕒 Dwell: 2.5 hrs", status: "🟢 Open Now • Closes 8:30 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[1]] } },
-          { id: "day3-stop2", name: "Durgam Cheruvu Family Park", image: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=400&q=80", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 2.0 hrs", status: "🟢 Open Now • Closes 8:00 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[1], foods[2]] } },
-          { id: "day3-stop3", name: "Raidurg Skywalk & Knowledge City", image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=400&q=80", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 1.0 hr", status: "🟢 Open Now • Open 24 Hours", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[2]] } }
+          { id: "day3-stop2", name: "Durgam Cheruvu Family Park", image: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=400&q=80", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 2.0 hrs", status: "🟢 Open Now • Closes 8:00 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[1], foods[2] || foods[0]] } },
+          { id: "day3-stop3", name: "Raidurg Skywalk & Knowledge City", image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=400&q=80", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 1.0 hr", status: "🟢 Open Now • Open 24 Hours", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[2] || foods[1]] } }
         ];
       }
       result[3] = {
@@ -972,7 +1149,7 @@ function buildCustomItinerary(travelDynamic, budgetTier, durationDays) {
         clusterName: "Hitec City Corridor",
         subtitle: "Hitec City & Modern Cyberabad • 2.5 km Cluster",
         stops: stops,
-        nextStop: { name: "Khajaguda Boulders (Sunset Point)", eta: "~ 10 min away", image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=200&q=80" },
+        nextStop: { name: "Shilparamam Arts & Crafts Village", eta: "~ 10 min away • 2.5 km", image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=200&q=80" },
         swappables: ITINERARY_DAYS_DATA[3].swappables
       };
     } else if (d === 4) {
@@ -980,20 +1157,20 @@ function buildCustomItinerary(travelDynamic, budgetTier, durationDays) {
       if (normDyn === "Solo") {
         stops = [
           { id: "day4-stop1", name: "Hussain Sagar Lake & Buddha Statue", image: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=400&q=80", entry: "🎫 ₹20 Boat Ride", dwell: "🕒 Dwell: 1.5 hrs", status: "🟢 Open Now • Closes 8:30 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[1]] } },
-          { id: "day4-stop2", name: "Birla Mandir & Planetarium", image: "https://images.unsplash.com/photo-1566127444979-b3d2b654e3d7?auto=format&fit=crop&w=400&q=80", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 1.5 hrs", status: "🟢 Open Now • Closes 9:00 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[1], foods[2]] } },
-          { id: "day4-stop3", name: "Tank Bund Promenade", image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=400&q=80", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 1.0 hr", status: "🟢 Open Now • Open 24 Hours", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[2]] } }
+          { id: "day4-stop2", name: "Birla Mandir & Planetarium", image: "https://images.unsplash.com/photo-1566127444979-b3d2b654e3d7?auto=format&fit=crop&w=400&q=80", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 1.5 hrs", status: "🟢 Open Now • Closes 9:00 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[1], foods[2] || foods[0]] } },
+          { id: "day4-stop3", name: "Tank Bund Promenade", image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=400&q=80", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 1.0 hr", status: "🟢 Open Now • Open 24 Hours", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[2] || foods[1]] } }
         ];
       } else if (normDyn === "Duo") {
         stops = [
           { id: "day4-stop1", name: "Hussainsagar Sunset Boat Cruise", image: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=400&q=80", entry: "🎫 ₹50 Speedboat", dwell: "🕒 Dwell: 1.5 hrs", status: "🟢 Open Now • Closes 8:30 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[1]] } },
-          { id: "day4-stop2", name: "Lumbini Park Musical Fountain", image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=400&q=80", entry: "🎫 ₹20 Entry", dwell: "🕒 Dwell: 1.5 hrs", status: "🟢 Open Now • Closes 9:00 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[1], foods[2]] } },
-          { id: "day4-stop3", name: "Birla Mandir Hilltop View", image: "https://images.unsplash.com/photo-1566127444979-b3d2b654e3d7?auto=format&fit=crop&w=400&q=80", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 1.5 hrs", status: "🟢 Open Now • Closes 9:00 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[2]] } }
+          { id: "day4-stop2", name: "Lumbini Park Musical Fountain", image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=400&q=80", entry: "🎫 ₹20 Entry", dwell: "🕒 Dwell: 1.5 hrs", status: "🟢 Open Now • Closes 9:00 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[1], foods[2] || foods[0]] } },
+          { id: "day4-stop3", name: "Birla Mandir Hilltop View", image: "https://images.unsplash.com/photo-1566127444979-b3d2b654e3d7?auto=format&fit=crop&w=400&q=80", entry: "🎫 Free Entry", dwell: "🕒 Dwell: 1.5 hrs", status: "🟢 Open Now • Closes 9:00 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[2] || foods[1]] } }
         ];
       } else {
         stops = [
           { id: "day4-stop1", name: "Birla Science Museum & Planetarium", image: "https://images.unsplash.com/photo-1566127444979-b3d2b654e3d7?auto=format&fit=crop&w=400&q=80", entry: "🎫 ₹50 Entry", dwell: "🕒 Dwell: 2.0 hrs", status: "🟢 Open Now • Closes 8:00 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[1]] } },
-          { id: "day4-stop2", name: "Buddha Statue Lake Boat Ride", image: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=400&q=80", entry: "🎫 ₹20 Boat Ride", dwell: "🕒 Dwell: 1.5 hrs", status: "🟢 Open Now • Closes 8:30 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[1], foods[2]] } },
-          { id: "day4-stop3", name: "Lumbini Park & Laser Show", image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=400&q=80", entry: "🎫 ₹20 Entry", dwell: "🕒 Dwell: 1.5 hrs", status: "🟢 Open Now • Closes 9:00 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[2]] } }
+          { id: "day4-stop2", name: "Buddha Statue Lake Boat Ride", image: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=400&q=80", entry: "🎫 ₹20 Boat Ride", dwell: "🕒 Dwell: 1.5 hrs", status: "🟢 Open Now • Closes 8:30 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[1], foods[2] || foods[0]] } },
+          { id: "day4-stop3", name: "Lumbini Park & Laser Show", image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=400&q=80", entry: "🎫 ₹20 Entry", dwell: "🕒 Dwell: 1.5 hrs", status: "🟢 Open Now • Closes 9:00 PM", skipped: false, foodBreak: { title: "Feeling Hungry? (Within 500m)", options: [foods[0], foods[2] || foods[1]] } }
         ];
       }
       result[4] = {
@@ -1002,7 +1179,7 @@ function buildCustomItinerary(travelDynamic, budgetTier, durationDays) {
         clusterName: "Hussainsagar Cultural Belt",
         subtitle: "Hussainsagar & Cultural Belt • 2.0 km Cluster",
         stops: stops,
-        nextStop: { name: "Tank Bund Heritage Walkway", eta: "~ 5 min away", image: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=200&q=80" },
+        nextStop: { name: "Birla Mandir & Planetarium", eta: "~ 10 min away • 2.0 km", image: "https://images.unsplash.com/photo-1566127444979-b3d2b654e3d7?auto=format&fit=crop&w=200&q=80" },
         swappables: ITINERARY_DAYS_DATA[4].swappables
       };
     }
@@ -1035,7 +1212,265 @@ function setupItineraryInteractions() {
   });
 }
 
-// Render dynamic stops, food breaks, and next stop based on active day
+// --------------------------------------------------------------------------
+// Master Dining Radar Catalog by Day and Stop Index
+// Contextual Cafe & Restaurant options nearby after EVERY stop per budget & dynamic
+// --------------------------------------------------------------------------
+const DINING_RADAR_BY_STOP = {
+  1: { // Day 1: Old City Heritage
+    0: { // Stop 1: Charminar & Laad Bazaar
+      "budget-friendly": [
+        { name: "Nimrah Cafe", price: "₹50 – ₹100", img: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=150&q=80", desc: "Legendary Irani Chai & Osmania Biscuits (100m away)" },
+        { name: "Shadab", price: "₹100 – ₹200", img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=150&q=80", desc: "Authentic Hyderabadi Dum Biryani & Kebabs (350m away)" }
+      ],
+      "premium": [
+        { name: "Cafe Niloufer Lounge", price: "₹180 – ₹350", img: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=150&q=80", desc: "Special Malai Chai, Mawa Cake & Bun Maska (450m away)" },
+        { name: "Jewel of Nizam", price: "₹900 – ₹1,800", img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=150&q=80", desc: "Royal Nizami Kebabs & Deccani Platter" }
+      ],
+      "luxury": [
+        { name: "Adaa at Taj Falaknuma", price: "₹4,500 – ₹8,000", img: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=150&q=80", desc: "Royal Nizam 6-Course Degustation with Palace View" },
+        { name: "The Jade Room High Tea", price: "₹3,000 – ₹6,000", img: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=150&q=80", desc: "Imperial Tea Service on Historic Silverware" }
+      ]
+    },
+    1: { // Stop 2: Chowmahalla Palace
+      "budget-friendly": [
+        { name: "Subhan Bakery & Cafe", price: "₹60 – ₹120", img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=150&q=80", desc: "Fresh Osmania Biscuits, Plum Cake & Kadak Chai (300m away)" },
+        { name: "Matwale Doodh Ghar", price: "₹40 – ₹90", img: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=150&q=80", desc: "Rich Malai Lassi & Pista Rabdi (250m away)" }
+      ],
+      "premium": [
+        { name: "Grand Hotel Abids", price: "₹200 – ₹450", img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=150&q=80", desc: "Heritage Mughlai Curries & Mutton Biryani (400m away)" },
+        { name: "Pista House Charminar", price: "₹150 – ₹320", img: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=150&q=80", desc: "Zafrani Chai, Mutton Haleem & Sheermal (350m away)" }
+      ],
+      "luxury": [
+        { name: "The Golconda Pavilion (ITC)", price: "₹2,500 – ₹5,000", img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=150&q=80", desc: "Handcrafted Deccani Luxury Feast & Shahi Tukda" },
+        { name: "Falaknuma Palace Verandah", price: "₹3,500 – ₹7,000", img: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=150&q=80", desc: "Sunset Nizam Refreshments & Royal Kebabs" }
+      ]
+    },
+    2: { // Stop 3: Laad Bazaar / Night Market
+      "budget-friendly": [
+        { name: "Govind Dosa Bandi", price: "₹40 – ₹90", img: "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=150&q=80", desc: "Butter Tawa Dosa with Podi Chutney (150m away)" },
+        { name: "Famous Ice Cream Mozamjahi", price: "₹40 – ₹80", img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=150&q=80", desc: "Hand-churned Seasonal Mango & Sapota Ice Cream (400m away)" }
+      ],
+      "premium": [
+        { name: "Bilal Ice Cream & Cafe", price: "₹100 – ₹220", img: "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=150&q=80", desc: "Artisanal Natural Fruit Ice Creams & Falooda (350m away)" },
+        { name: "Hameedi Confectioners", price: "₹120 – ₹260", img: "https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?auto=format&fit=crop&w=150&q=80", desc: "Historic Nizam-Favored Jouzi Halwa & Sweets (300m away)" }
+      ],
+      "luxury": [
+        { name: "Private Nizam Courtyard Dining", price: "₹3,000 – ₹6,000", img: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=150&q=80", desc: "Imperial Deccani Candlelit Dinner & Live Sitar" },
+        { name: "Aish Fine Dining", price: "₹3,000 – ₹6,000", img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=150&q=80", desc: "Historic Nizami Recipes in Palatial Silver Interior" }
+      ]
+    }
+  },
+  2: { // Day 2: Western Forts
+    0: { // Stop 1: Golconda Fort
+      "budget-friendly": [
+        { name: "Shah Ghouse Golconda", price: "₹120 – ₹220", img: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=150&q=80", desc: "Famous Hyderabadi Dum Biryani & Haleem (200m away)" },
+        { name: "Al-Rabea Al-Arabi", price: "₹150 – ₹300", img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=150&q=80", desc: "Authentic Arabian Mutton Mandi & Shawarma (400m away)" }
+      ],
+      "premium": [
+        { name: "4 Seasons Tolichowki", price: "₹350 – ₹650", img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=150&q=80", desc: "Lebanese Kebabs & Mughlai Platters (500m away)" },
+        { name: "Spice 6 Arabian Nights", price: "₹300 – ₹600", img: "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=150&q=80", desc: "Smoky Charcoal Kebabs & Mandi (450m away)" }
+      ],
+      "luxury": [
+        { name: "Private Nizam Verandah Dining", price: "₹3,500 – ₹7,000", img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=150&q=80", desc: "Slow-cooked Dum Pukht Biryani by Master Chefs" },
+        { name: "Ottimo at ITC Kohenur", price: "₹3,000 – ₹6,000", img: "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=150&q=80", desc: "Pan-Italian Fine Dining & Truffle Risotto" }
+      ]
+    },
+    1: { // Stop 2: Qutb Shahi Tombs
+      "budget-friendly": [
+        { name: "Pista House Tolichowki", price: "₹100 – ₹200", img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=150&q=80", desc: "Zafrani Chai, Osmania Biscuits & Snacks (300m away)" },
+        { name: "Rumaan Restaurant", price: "₹110 – ₹200", img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=150&q=80", desc: "Crispy Chicken 65, Rumali Roti & Kebab (400m away)" }
+      ],
+      "premium": [
+        { name: "Concu Jubilee Hills", price: "₹300 – ₹600", img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=150&q=80", desc: "Specialty Coffee & Artisanal French Pastries (500m away)" },
+        { name: "Terrassen Cafe", price: "₹250 – ₹500", img: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=150&q=80", desc: "Organic Teas, Vegan Bakes & Quiet Garden (450m away)" }
+      ],
+      "luxury": [
+        { name: "Tre-Forni at Park Hyatt", price: "₹3,500 – ₹6,500", img: "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=150&q=80", desc: "Authentic Wood-fired Italian Grills" },
+        { name: "Falaknuma Sunset Terrace", price: "₹4,500 – ₹8,000", img: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=150&q=80", desc: "Reserve Champagne & Nizam Appetizers" }
+      ]
+    },
+    2: { // Stop 3: Taramati Baradari
+      "budget-friendly": [
+        { name: "Baradari Heritage Cafe", price: "₹80 – ₹180", img: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=150&q=80", desc: "Fresh Filter Coffee, Mirchi Bajji & Samosas (100m away)" },
+        { name: "Shahi Dastarkhwan", price: "₹120 – ₹220", img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=150&q=80", desc: "Traditional Dum Chai & Kebabs (350m away)" }
+      ],
+      "premium": [
+        { name: "Baradari Open-Air Lounge", price: "₹200 – ₹450", img: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=150&q=80", desc: "Sunset Refreshments & Nizam Appetizers (Adjacent)" },
+        { name: "Farzi Cafe Cyber Hub", price: "₹500 – ₹1,100", img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=150&q=80", desc: "Modern Molecular Indian Gastronomy" }
+      ],
+      "luxury": [
+        { name: "Skyline Heritage Lounge", price: "₹2,500 – ₹5,500", img: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=150&q=80", desc: "Handcrafted Heritage Elixirs & Sunset View" },
+        { name: "The Flying Elephant", price: "₹3,000 – ₹6,000", img: "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=150&q=80", desc: "Multi-Level Global Gastronomic Experience" }
+      ]
+    }
+  },
+  3: { // Day 3: Cyberabad
+    0: { // Stop 1: Durgam Cheruvu
+      "budget-friendly": [
+        { name: "Lakeview Chai Bandi", price: "₹40 – ₹90", img: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=150&q=80", desc: "Cutting Chai, Bun Maska & Puffs (150m away)" },
+        { name: "Chai Point Inorbit", price: "₹60 – ₹120", img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=150&q=80", desc: "Ginger Chai & Banana Walnut Cake (400m away)" }
+      ],
+      "premium": [
+        { name: "Olive Bistro Lakefront", price: "₹600 – ₹1,200", img: "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=150&q=80", desc: "White-walled Mediterranean Cafe & Gelato (200m away)" },
+        { name: "Concu Patisserie", price: "₹250 – ₹500", img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=150&q=80", desc: "Artisanal Pastries, Tarts & Specialty Brews (350m away)" }
+      ],
+      "luxury": [
+        { name: "Yi Jing at ITC Kohenur", price: "₹3,500 – ₹6,500", img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=150&q=80", desc: "Contemporary Chinese Tasting Experience" },
+        { name: "Falaknuma Champagne Terrace", price: "₹5,000 – ₹10,000", img: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=150&q=80", desc: "Sunset Reserve Champagne & Nizam Caviar" }
+      ]
+    },
+    1: { // Stop 2: Shilparamam
+      "budget-friendly": [
+        { name: "Chutneys Cyber Towers", price: "₹120 – ₹240", img: "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=150&q=80", desc: "Steamed Guntur Idli with 6 Special Chutneys (250m away)" },
+        { name: "Village Dosa Kiosk", price: "₹50 – ₹100", img: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=150&q=80", desc: "Crispy Ghee Roast Dosa & Filter Coffee (Inside Village)" }
+      ],
+      "premium": [
+        { name: "Rayalaseema Ruchulu", price: "₹200 – ₹450", img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=150&q=80", desc: "Fiery Gongura Mutton & Traditional Ragi Sankati (350m away)" },
+        { name: "Roastery Coffee House", price: "₹250 – ₹550", img: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=150&q=80", desc: "Specialty Cold Brews, Pour-overs & Bagels (400m away)" }
+      ],
+      "luxury": [
+        { name: "Ottimo Pan-Italian Kohenur", price: "₹3,000 – ₹6,000", img: "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=150&q=80", desc: "Hand-rolled Pasta & Artisanal Italian Truffle Pizza" },
+        { name: "Aidu Artisanal South Indian", price: "₹2,500 – ₹5,000", img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=150&q=80", desc: "Modern Interpretations of Coastal Telugu Delicacies" }
+      ]
+    },
+    2: { // Stop 3: Raidurg Skywalk
+      "budget-friendly": [
+        { name: "Cyber Cafe Bandi", price: "₹50 – ₹110", img: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=150&q=80", desc: "Filter Coffee, Bun Maska & Egg Puff (150m away)" },
+        { name: "Chai Kings Knowledge City", price: "₹60 – ₹120", img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=150&q=80", desc: "Ginger Cardamom Chai & Hot Samosas (200m away)" }
+      ],
+      "premium": [
+        { name: "Hard Rock Cafe Hitec", price: "₹400 – ₹900", img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=150&q=80", desc: "American Burgers, Fries & Signature Drinks (300m away)" },
+        { name: "SodaBottleOpenerWala", price: "₹350 – ₹700", img: "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=150&q=80", desc: "Parsi Cafe Specialties, Berry Pulao & Chai (350m away)" }
+      ],
+      "luxury": [
+        { name: "Glasshouse at Sheraton", price: "₹2,500 – ₹5,000", img: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=150&q=80", desc: "Panoramic Sky Dining & Chef's Special Degustation" },
+        { name: "Seasonal Tastes The Westin", price: "₹3,000 – ₹6,000", img: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=150&q=80", desc: "Gourmet Global Buffet & Handcrafted Desserts" }
+      ]
+    }
+  },
+  4: { // Day 4: Hussainsagar
+    0: { // Stop 1: Hussain Sagar Lake
+      "budget-friendly": [
+        { name: "Eat Street Tank Bund", price: "₹80 – ₹160", img: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=150&q=80", desc: "Lakefront Street Snacks, Chaat & Pav Bhaji (150m away)" },
+        { name: "Boat Club Chai Bandi", price: "₹40 – ₹80", img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=150&q=80", desc: "Cutting Chai & Sweet Corn Chaat (200m away)" }
+      ],
+      "premium": [
+        { name: "Waterfront Lake Lounge", price: "₹600 – ₹1,200", img: "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=150&q=80", desc: "Scenic Lakeside Indian & Continental Dining (300m away)" },
+        { name: "Minerva Coffee Shop", price: "₹150 – ₹300", img: "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=150&q=80", desc: "Crispy Medu Vada & Filter Kaapi (400m away)" }
+      ],
+      "luxury": [
+        { name: "Dakshin at ITC Kakatiya", price: "₹3,500 – ₹7,000", img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=150&q=80", desc: "Grand South Indian Royal Thali Experience" },
+        { name: "The Jade Room High Tea", price: "₹3,000 – ₹6,000", img: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=150&q=80", desc: "Lakeside Imperial Afternoon Tea" }
+      ]
+    },
+    1: { // Stop 2: Birla Mandir
+      "budget-friendly": [
+        { name: "Taj Mahal Hotel Abids", price: "₹90 – ₹180", img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=150&q=80", desc: "Classic South Indian Pure Veg Thali & Sweets (350m away)" },
+        { name: "Venkateshwara Tiffin Center", price: "₹50 – ₹100", img: "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=150&q=80", desc: "Ghee Karam Dosa & Filter Coffee (200m away)" }
+      ],
+      "premium": [
+        { name: "Ohri's Gufaa", price: "₹450 – ₹900", img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=150&q=80", desc: "Themed Cave Dining & Mughlai Delicacies (400m away)" },
+        { name: "Chutneys Banjara Hills", price: "₹200 – ₹400", img: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=150&q=80", desc: "Signature 7 Chutneys & Steamed Babai Idli (500m away)" }
+      ],
+      "luxury": [
+        { name: "Aish at The Park", price: "₹3,000 – ₹6,000", img: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=150&q=80", desc: "Historic Nizami Recipes in Palatial Silver Interior" },
+        { name: "Encilia at Vivanta", price: "₹2,500 – ₹5,000", img: "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=150&q=80", desc: "Hilltop Vista Continental & Mediterranean Dining" }
+      ]
+    },
+    2: { // Stop 3: Lumbini Park / Tank Bund
+      "budget-friendly": [
+        { name: "Paradise Secunderabad", price: "₹140 – ₹250", img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=150&q=80", desc: "Flagship Hyderabadi Dum Biryani (450m away)" },
+        { name: "Tank Bund Pav Bhaji Bandi", price: "₹50 – ₹90", img: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=150&q=80", desc: "Hot Butter Pav Bhaji & Fresh Lime Soda (150m away)" }
+      ],
+      "premium": [
+        { name: "Sanctuary Bar & Kitchen", price: "₹550 – ₹1,200", img: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=150&q=80", desc: "Artisan Mocktails & Modern Heritage Plates (400m away)" },
+        { name: "Farzi Cafe Central", price: "₹500 – ₹1,100", img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=150&q=80", desc: "Modern Fusion Indian Tapas" }
+      ],
+      "luxury": [
+        { name: "The Golconda Pavilion Luxury Feast", price: "₹3,000 – ₹6,000", img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=150&q=80", desc: "Palatial Royal Dining & Deccani Specialties" },
+        { name: "Taj Krishna Verandah", price: "₹3,500 – ₹7,000", img: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=150&q=80", desc: "Lush Garden Verandah Dining & Chef's Tasting Table" }
+      ]
+    }
+  }
+};
+
+// Helper: Contextual Food Break for ANY stop based on budget & dynamic
+function getStopFoodRadar(dayNumber, stopIndex, stop, budgetTier, travelDynamic) {
+  const normTier = normalizeBudgetTier(budgetTier);
+  const normDyn = normalizeTravelDynamic(travelDynamic);
+
+  const dayRadar = DINING_RADAR_BY_STOP[dayNumber];
+  if (dayRadar && dayRadar[stopIndex]) {
+    const tierOpts = dayRadar[stopIndex][normTier] || dayRadar[stopIndex]["budget-friendly"];
+    let distLabel = "(Within 500m)";
+    if (normDyn === "Family") distLabel = "(Within 500m • Family Friendly)";
+    else if (normDyn === "Duo") distLabel = "(Within 500m • Cozy & Scenic)";
+    return {
+      title: "Feeling Hungry?",
+      distSubtitle: distLabel,
+      options: tierOpts
+    };
+  }
+
+  // Dynamic fallback
+  return {
+    title: "Feeling Hungry?",
+    distSubtitle: normDyn === "Family" ? "(Within 500m • Family Friendly)" : "(Within 500m)",
+    options: [
+      { name: "Nimrah Cafe", price: "₹50 – ₹100", img: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=150&q=80", desc: "Legendary Irani Chai & Osmania Biscuits" },
+      { name: "Hotel Shadab", price: "₹100 – ₹200", img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=150&q=80", desc: "Authentic Hyderabadi Dum Biryani" }
+    ]
+  };
+}
+
+// Helper: Sequential Next Stop strictly from this specific day's planned places
+function getDaySequentialNextStop(dayData, dayNumber) {
+  if (!dayData || !dayData.stops || dayData.stops.length === 0) return null;
+  const activeStops = dayData.stops.filter(s => !s.skipped);
+  if (activeStops.length >= 2) {
+    const nextPlanned = activeStops[1];
+    const targetIdx = dayData.stops.indexOf(nextPlanned);
+    let distanceEta = "~ 10 min away • 850m";
+    if (dayNumber === 2) distanceEta = "~ 12 min away • 2.4 km";
+    else if (dayNumber === 3) distanceEta = "~ 10 min away • 2.5 km";
+    else if (dayNumber === 4) distanceEta = "~ 10 min away • 2.0 km";
+
+    return {
+      name: nextPlanned.name.split('&')[0].trim(),
+      fullName: nextPlanned.name,
+      eta: distanceEta,
+      image: nextPlanned.image,
+      targetStopIndex: targetIdx
+    };
+  } else if (activeStops.length === 1) {
+    return {
+      name: "Conclude Day & Return to Stay",
+      fullName: "Conclude Day & Return to Stay",
+      eta: "~ 15 min away • Relaxation",
+      image: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=200&q=80",
+      targetStopIndex: null
+    };
+  }
+  return null;
+}
+
+// Helper: Handle click on Next Stop banner to highlight & track next destination
+window.handleNextStopBannerClick = function(fullName, eta, stopIndex) {
+  if (stopIndex !== undefined && stopIndex !== null && stopIndex >= 0) {
+    const targetEl = document.querySelector(`.timeline-stop-block[data-stop-index="${stopIndex}"]`);
+    if (targetEl) {
+      targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      targetEl.style.transition = 'all 0.3s ease';
+      targetEl.style.boxShadow = '0 0 0 3px var(--color-terracotta), 0 8px 24px rgba(217, 107, 67, 0.25)';
+      setTimeout(() => { targetEl.style.boxShadow = ''; }, 2200);
+      return;
+    }
+  }
+  alert(`Proceeding to next planned stop: ${fullName} (${eta})`);
+};
+
+// Render dynamic stops, food breaks after EVERY stop, and sequential next stop based on active day
 window.renderItineraryDay = function(dayNumber) {
   currentActiveDay = dayNumber;
   const dayData = activeItineraryState[dayNumber];
@@ -1057,13 +1492,13 @@ window.renderItineraryDay = function(dayNumber) {
       else if (d === 3) dayTitle = "Cyberabad";
       else if (d === 4) dayTitle = "Hussainsagar";
 
-      btn.innerHTML = d === dayNumber ? `📍 Day ${d}: ${dayTitle} (Active)` : `Day ${d}: ${dayTitle}`;
+      btn.textContent = `Day ${d}: ${dayTitle}`;
       btn.addEventListener("click", () => renderItineraryDay(d));
       pillsContainer.appendChild(btn);
     }
   }
 
-  // 2. Render stops and contextual food breaks
+  // 2. Render stops and contextual food breaks after EVERY stop
   const container = document.getElementById("itinerary-stops-list");
   if (!container) return;
   container.innerHTML = "";
@@ -1094,17 +1529,27 @@ window.renderItineraryDay = function(dayNumber) {
       </div>
       <div class="itinerary-stop-card ${isSkipped ? "skipped" : ""}">
         <div class="stop-card-main-row">
-          <img src="${stop.image}" alt="${stop.name}" class="stop-card-thumb" />
+          <img src="${stop.image}" alt="${stop.name}" class="stop-card-thumb" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=400&q=80'" />
           <div class="stop-card-meta">
             <h2 class="stop-card-name">${stop.name}</h2>
             <div class="stop-card-badges-row">
-              <span class="itin-badge-entry">${stop.entry}</span>
-              <span class="itin-badge-dwell">${stop.dwell}</span>
+              <span class="itin-badge-entry">
+                <svg class="badge-svg-icon" viewBox="0 0 24 24" width="13" height="13" fill="#A8A09A" aria-hidden="true">
+                  <path d="M22 10V6c0-1.11-.9-2-2-2H4c-1.1 0-1.99.89-1.99 2v4c1.1 0 1.99.9 1.99 2s-.89 2-2 2v4c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2v-4c-1.1 0-2-.9-2-2s.9-2 2-2zm-9 7.5h-2v-2h2v2zm0-4.5h-2v-2h2v2zm0-4.5h-2v-2h2v2z"/>
+                </svg>
+                <span>${(stop.entry || "").replace(/^[🎟️🎫\s]+/, "")}</span>
+              </span>
+              <span class="itin-badge-dwell">
+                <svg class="badge-svg-icon" viewBox="0 0 24 24" width="13" height="13" fill="#A8A09A" aria-hidden="true">
+                  <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                </svg>
+                <span>${(stop.dwell || "").replace(/^[🕒⏰\s]+/, "")}</span>
+              </span>
             </div>
             ${
               isSkipped
                 ? `<span class="itin-badge-skipped">🚫 Skipped from Route Plan</span>`
-                : `<span class="itin-badge-status"><span class="status-dot"></span> ${stop.status}</span>`
+                : (stop.status ? `<span class="itin-badge-status"><span class="status-dot"></span> ${stop.status}</span>` : "")
             }
           </div>
         </div>
@@ -1115,7 +1560,7 @@ window.renderItineraryDay = function(dayNumber) {
                    <span>↩️</span> Undo Skip &amp; Restore Stop to Itinerary
                  </button>`
               : `<button class="itin-action-pill-btn" onclick="reorderStopInteractive(${idx})" title="Click or drag to reorder">
-                   <span class="drag-handle-pill">⋮⋮ ⇅</span> Reorder
+                   <span>↕</span> Reorder
                  </button>
                  <button class="itin-action-pill-btn" onclick="openSwapDialogForStop(${idx})">
                    <span>⇄</span> Swap
@@ -1131,23 +1576,32 @@ window.renderItineraryDay = function(dayNumber) {
     container.appendChild(stopBlock);
 
     // B. Contextual "Feeling Hungry? (Within 500m)" Card after EVERY stop
-    if (stop.foodBreak && stop.foodBreak.options && stop.foodBreak.options.length > 0) {
-      const foodBlock = document.createElement("div");
-      foodBlock.className = "timeline-stop-block";
-      foodBlock.style.margin = "20px 0";
+    let foodBreakData = getStopFoodRadar(dayNumber, idx, stop, currentPlanBudgetTier, currentPlanDynamic);
+    if (!foodBreakData || !foodBreakData.options || foodBreakData.options.length === 0) {
+      foodBreakData = stop.foodBreak;
+    }
 
-      const opt1 = stop.foodBreak.options[0];
-      const opt2 = stop.foodBreak.options[1];
+    if (foodBreakData && foodBreakData.options && foodBreakData.options.length > 0) {
+      const foodBlock = document.createElement("div");
+      foodBlock.className = "timeline-stop-block food-radar-block";
+      foodBlock.style.margin = "12px 0 16px";
+
+      const opt1 = foodBreakData.options[0];
+      const opt2 = foodBreakData.options[1];
+      const distSub = foodBreakData.distSubtitle || "(Within 500m)";
 
       foodBlock.innerHTML = `
-        <div class="timeline-node-bullet"></div>
         <div class="itinerary-food-radar-card">
           <div class="food-radar-top-row">
             <div class="food-radar-left-title">
-              <div class="food-radar-icon-badge">🍴</div>
+              <div class="food-radar-icon-badge">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true">
+                  <path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/>
+                </svg>
+              </div>
               <div>
-                <div class="food-radar-title-text">${stop.foodBreak.title}</div>
-                <div class="food-radar-dist-sub">(Near ${stop.name.split('&')[0].trim()})</div>
+                <div class="food-radar-title-text">${foodBreakData.title || 'Feeling Hungry?'}</div>
+                <div class="food-radar-dist-sub">${distSub}</div>
               </div>
             </div>
             <div class="food-radar-view-link" onclick="openFoodOptionsModalForStop(${idx})">
@@ -1156,19 +1610,19 @@ window.renderItineraryDay = function(dayNumber) {
           </div>
           <div class="food-options-mini-grid">
             <div class="food-mini-choice-box" onclick="alert('${opt1.name}: ${opt1.desc} (${opt1.price})')">
-              <img src="${opt1.img}" alt="${opt1.name}" class="food-mini-thumb" />
+              <img src="${opt1.img}" alt="${opt1.name}" class="food-mini-thumb" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=150&q=80'" />
               <div>
                 <div class="food-mini-name">${opt1.name}</div>
-                <span class="food-mini-price-pill">${opt1.price}</span>
+                <div class="food-mini-price-pill">${opt1.price}</div>
               </div>
             </div>
             ${
               opt2
                 ? `<div class="food-mini-choice-box" onclick="alert('${opt2.name}: ${opt2.desc} (${opt2.price})')">
-                     <img src="${opt2.img}" alt="${opt2.name}" class="food-mini-thumb" />
+                     <img src="${opt2.img}" alt="${opt2.name}" class="food-mini-thumb" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=150&q=80'" />
                      <div>
                        <div class="food-mini-name">${opt2.name}</div>
-                       <span class="food-mini-price-pill">${opt2.price}</span>
+                       <div class="food-mini-price-pill">${opt2.price}</div>
                      </div>
                    </div>`
                 : ""
@@ -1180,21 +1634,27 @@ window.renderItineraryDay = function(dayNumber) {
     }
   });
 
-  // 3. Render Next Stop Banner for active day
+  // 3. Render Next Stop Banner for active day strictly based on places planned on that specific day
   const nextContainer = document.getElementById("itinerary-next-stop-container");
-  if (nextContainer && dayData.nextStop) {
-    nextContainer.innerHTML = `
-      <div class="itinerary-next-stop-bar" onclick="alert('Proceeding to: ${dayData.nextStop.name} (${dayData.nextStop.eta})')">
-        <img src="${dayData.nextStop.image}" alt="${dayData.nextStop.name}" class="next-stop-thumb" />
-        <div class="next-stop-info">
-          <div class="next-stop-label">Next Stop</div>
-          <div class="next-stop-destination">${dayData.nextStop.name}</div>
+  if (nextContainer) {
+    const nextStopData = getDaySequentialNextStop(dayData, dayNumber);
+    if (nextStopData) {
+      nextContainer.innerHTML = `
+        <div class="itinerary-next-stop-bar" onclick="handleNextStopBannerClick('${nextStopData.fullName}', '${nextStopData.eta}', ${nextStopData.targetStopIndex})">
+          <img src="${nextStopData.image}" alt="${nextStopData.name}" class="next-stop-thumb" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=200&q=80'" />
+          <div class="next-stop-info">
+            <div class="next-stop-label">Next Stop</div>
+            <div class="next-stop-destination">${nextStopData.name}</div>
+          </div>
+          <div class="next-stop-eta-pill">
+            <span>${nextStopData.eta}</span>
+          </div>
+          <span class="next-stop-chevron">›</span>
         </div>
-        <div class="next-stop-eta-pill">
-          <span>📍 ${dayData.nextStop.eta} ›</span>
-        </div>
-      </div>
-    `;
+      `;
+    } else {
+      nextContainer.innerHTML = "";
+    }
   }
 
   // 4. Initialize Drag & Drop Events on Stop Blocks
@@ -1373,8 +1833,9 @@ window.openFoodOptionsModalForStop = function(stopIndex) {
   const dayData = activeItineraryState[currentActiveDay];
   if (!dayData || !dayData.stops || !dayData.stops[stopIndex]) return;
   const stop = dayData.stops[stopIndex];
-  if (!stop.foodBreak || !stop.foodBreak.options) return;
-  const opts = stop.foodBreak.options.map((o, i) => `• Spot ${i + 1}: ${o.name} (${o.price})\n  ${o.desc}`).join("\n\n");
+  const foodBreak = stop.foodBreak || getStopFoodRadar(currentActiveDay, stopIndex, stop, currentPlanBudgetTier, currentPlanDynamic);
+  if (!foodBreak || !foodBreak.options) return;
+  const opts = foodBreak.options.map((o, i) => `• Spot ${i + 1}: ${o.name} (${o.price})\n  ${o.desc}`).join("\n\n");
   alert(`🍴 Nearby Dining Radar (< 500m of ${stop.name.split('&')[0].trim()}):\n\n${opts}\n\nAll recommendations verified for your ${currentPlanDynamic} trip & ${currentPlanBudgetTier} budget.`);
 };
 
@@ -1752,64 +2213,6 @@ const DYNAMIC_STAYS_CATALOG = {
 
 DYNAMIC_STAYS_CATALOG["exclusive"] = DYNAMIC_STAYS_CATALOG["luxury"];
 
-window.renderCuratedStays = function(travelDynamic = currentPlanDynamic, budgetTier = currentPlanBudgetTier) {
-  const normDyn = normalizeTravelDynamic(travelDynamic);
-  const normTier = normalizeBudgetTier(budgetTier);
-
-  const container = document.getElementById("stays-feed-container");
-  if (!container) return;
-  container.innerHTML = "";
-
-  // Retrieve ALL verified stays that strictly match the user's travel dynamic & budget tier
-  const tierCatalog = DYNAMIC_STAYS_CATALOG[normTier] || DYNAMIC_STAYS_CATALOG["budget-friendly"];
-  const staysToShow = tierCatalog[normDyn] || tierCatalog["Solo"] || DYNAMIC_STAYS_CATALOG["budget-friendly"]["Solo"];
-
-  // Calculate nights from trip duration (nights = days - 1, min 1)
-  const durationDays = activePlanDuration || 4;
-  const nights = Math.max(1, durationDays - 1);
-
-  staysToShow.forEach(stay => {
-    const card = document.createElement("div");
-    card.className = "stay-listing-card";
-    card.dataset.stayTier = stay.tier;
-
-    const chipsHtml = stay.amenities.map(a => `<span class="amenity-chip">${a}</span>`).join("");
-    const numericPrice = parseInt(stay.price.replace(/[^\d]/g, ""), 10);
-    const totalPrice = numericPrice * nights;
-
-    card.innerHTML = `
-      <div class="stay-photo-slider-box">
-        <img src="${stay.image}" alt="${stay.name}" class="stay-photo-slider-img" />
-        <div class="stay-rating-badge">⭐ ${stay.rating}</div>
-        <div class="stay-dots-indicator">
-          <span class="stay-dot active"></span>
-          <span class="stay-dot"></span>
-          <span class="stay-dot"></span>
-          <span class="stay-dot"></span>
-        </div>
-      </div>
-      <h2 class="stay-name-title">${stay.name}</h2>
-      <div class="stay-location-sub">📍 ${stay.location}</div>
-      <div class="stay-amenities-chips-row">
-        ${chipsHtml}
-      </div>
-      <div class="stay-footer-row">
-        <div>
-          <span class="stay-price-bold">${stay.price}</span>
-          <span class="stay-price-sub"> / night</span>
-          <div style="font-size:11px; color:var(--color-slate); font-weight:600; margin-top:2px;">
-            Total: ₹${totalPrice.toLocaleString('en-IN')} for ${nights} ${nights === 1 ? 'night' : 'nights'}
-          </div>
-        </div>
-        <button class="btn-stay-details-cta" onclick="alert('Viewing verified booking details for ${stay.name} (${stay.price}/night). Total stay: ₹${totalPrice.toLocaleString('en-IN')} for ${nights} nights.')">
-          View Details →
-        </button>
-      </div>
-    `;
-    container.appendChild(card);
-  });
-};
-
 function setupStaysScreen() {
   // Screen 4.0 Stays are auto-rendered dynamically based on user budget and dynamic.
 }
@@ -1856,7 +2259,7 @@ function setupExperienceExplorer() {
     "Charminar": {
       name: "Charminar",
       cluster: "old-city",
-      image: "https://images.unsplash.com/photo-1609137144813-7d9921338f24?auto=format&fit=crop&w=400&q=80",
+      image: "assets/places/charminar.jpg",
       entry: "🎫 ₹25 Entry",
       dwell: "🕒 Dwell: 1.0 hr",
       status: "🟢 Open Now • Closes 5:30 PM"
@@ -1872,7 +2275,7 @@ function setupExperienceExplorer() {
     "Laad Bazaar": {
       name: "Laad Bazaar",
       cluster: "old-city",
-      image: "https://images.unsplash.com/photo-1600100397608-f010f4438317?auto=format&fit=crop&w=400&q=80",
+      image: "assets/places/laad-bazaar.jpg",
       entry: "🎫 Free Entry",
       dwell: "🕒 Dwell: 1.5 hrs",
       status: "🟢 Open Now • Closes 10:30 PM"
@@ -1880,7 +2283,7 @@ function setupExperienceExplorer() {
     "Chowmahalla Palace": {
       name: "Chowmahalla Palace",
       cluster: "old-city",
-      image: "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=400&q=80",
+      image: "assets/places/chowmahalla-palace.jpg",
       entry: "🎫 ₹100 Entry",
       dwell: "🕒 Dwell: 2.0 hrs",
       status: "🟢 Open Now • Closes 5:00 PM"
@@ -1888,7 +2291,7 @@ function setupExperienceExplorer() {
     "Mecca Masjid": {
       name: "Mecca Masjid",
       cluster: "old-city",
-      image: "https://images.unsplash.com/photo-1585123388867-3bfe6dd4bdbf?auto=format&fit=crop&w=400&q=80",
+      image: "assets/places/mecca-masjid.jpg",
       entry: "🎫 Free Entry",
       dwell: "🕒 Dwell: 45 mins",
       status: "🟢 Open Now • Closes 9:00 PM"
@@ -1912,7 +2315,7 @@ function setupExperienceExplorer() {
     "Salar Jung Museum": {
       name: "Salar Jung Museum",
       cluster: "old-city",
-      image: "https://images.unsplash.com/photo-1566127444979-b3d2b654e3d7?auto=format&fit=crop&w=400&q=80",
+      image: "assets/places/salar-jung-museum.jpg",
       entry: "🎫 ₹50 Entry",
       dwell: "🕒 Dwell: 2.5 hrs",
       status: "🟢 Open Now • Closes 5:00 PM"
@@ -2082,7 +2485,7 @@ function setupExperienceExplorer() {
       name: "Old City Heritage Core",
       dayTitle: "Old City Heritage",
       subtitle: "Old City Heritage Cluster • Historic Walking Circuit",
-      nextStop: { name: "Golconda Fort", eta: "~ 20 min away", image: "https://images.unsplash.com/photo-1587974928442-77dc3e0dba72?auto=format&fit=crop&w=200&q=80" },
+      nextStop: { name: "Chowmahalla Palace", eta: "~ 10 min away • 850m", image: "assets/places/chowmahalla-palace.jpg" },
       fallbackPlaces: ["Charminar", "Chowmahalla Palace", "Mecca Masjid"],
       swappables: [
         { name: "Salar Jung Museum", dwell: "2.5 hrs", price: "₹50", reason: "Major art museum & Nizam antiquities" },
@@ -2120,7 +2523,7 @@ function setupExperienceExplorer() {
       name: "Central Lakes & Heights",
       dayTitle: "Central Lakes",
       subtitle: "Central Lakes & Hilltop Heights • 2.0 km Cluster",
-      nextStop: { name: "Charminar Monument", eta: "~ 15 min away", image: "https://images.unsplash.com/photo-1609137144813-7d9921338f24?auto=format&fit=crop&w=200&q=80" },
+      nextStop: { name: "Charminar Monument", eta: "~ 15 min away", image: "assets/places/charminar.jpg" },
       fallbackPlaces: ["Hussain Sagar Lake", "Birla Mandir", "Maula Ali Hill"],
       swappables: [
         { name: "Birla Mandir", dwell: "1.5 hrs", price: "Free", reason: "Hilltop white marble temple with panoramic views" },
@@ -2283,7 +2686,7 @@ function setupExperienceExplorer() {
         clusterName: cfg.name,
         subtitle: daySubtitle,
         stops: stops,
-        nextStop: cfg.nextStop,
+        nextStop: stops.length >= 2 ? { name: stops[1].name.split('&')[0].trim(), eta: "~ 10 min away", image: stops[1].image } : (cfg.nextStop || null),
         swappables: cfg.swappables
       };
     }
@@ -2301,7 +2704,7 @@ function setupExperienceExplorer() {
 window.togglePlaceSelection = function(btn, placeName) {
   if (selectedCustomPlaces.has(placeName)) {
     selectedCustomPlaces.delete(placeName);
-    btn.textContent = "Add Plan +";
+    btn.textContent = "Add Plan ＋";
     btn.classList.remove("added");
   } else {
     selectedCustomPlaces.add(placeName);
@@ -2310,4 +2713,122 @@ window.togglePlaceSelection = function(btn, placeName) {
   }
   const counter = document.getElementById("count-selected-places");
   if (counter) counter.textContent = selectedCustomPlaces.size;
+  const stickyBtn = document.getElementById("btn-generate-from-experience");
+  if (stickyBtn) {
+    stickyBtn.style.display = selectedCustomPlaces.size > 0 ? "flex" : "none";
+  }
+};
+
+// --------------------------------------------------------------------------
+// 14. Screen 6.0: Saved Itinerary Controller (Day-Wise Sequential Places)
+// --------------------------------------------------------------------------
+window.renderSavedItinerary = function() {
+  const container = document.getElementById("saved-itinerary-feed");
+  if (!container) return;
+  container.innerHTML = "";
+
+  // 1. Update Trip Overview Card details
+  const datesLabel = document.getElementById("saved-chip-dates");
+  if (datesLabel) {
+    const diffDays = Math.round((calReturnDate.getTime() - calArrivalDate.getTime()) / (1000 * 60 * 60 * 24));
+    const nights = Math.max(1, diffDays);
+    const days = nights + 1;
+    datesLabel.textContent = `📅 ${formatDateDisplay(calArrivalDate)} – ${formatDateDisplay(calReturnDate)} (${days} Days / ${nights} Nights)`;
+  }
+
+  const dynamicLabel = document.getElementById("saved-chip-dynamic");
+  if (dynamicLabel) {
+    dynamicLabel.textContent = `👤 ${currentPlanDynamic} Traveller`;
+  }
+
+  const budgetLabel = document.getElementById("saved-chip-budget");
+  if (budgetLabel) {
+    const norm = normalizeBudgetTier(currentPlanBudgetTier);
+    budgetLabel.textContent = `👛 ${norm.charAt(0).toUpperCase() + norm.slice(1)}`;
+  }
+
+  // Count total planned stops
+  let totalStopsCount = 0;
+  const totalDays = Math.min(4, Math.max(1, activePlanDuration || 3));
+
+  for (let d = 1; d <= totalDays; d++) {
+    const dayData = activeItineraryState[d];
+    if (dayData && dayData.stops) {
+      totalStopsCount += dayData.stops.filter(s => !s.skipped).length;
+    }
+  }
+
+  const stopsLabel = document.getElementById("saved-chip-stops");
+  if (stopsLabel) {
+    stopsLabel.textContent = `📍 ${totalStopsCount} Planned Stops`;
+  }
+
+  // 2. Render each day sequentially with its verified places
+  for (let d = 1; d <= totalDays; d++) {
+    const dayData = activeItineraryState[d];
+    if (!dayData) continue;
+
+    const dayGroup = document.createElement("div");
+    dayGroup.className = "saved-day-group";
+
+    // Compute calendar date for this day
+    const dayDate = new Date(calArrivalDate.getTime() + (d - 1) * 86400000);
+    const dayDateStr = dayDate.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+
+    // Day Header
+    dayGroup.innerHTML = `
+      <div class="saved-day-header-pill">
+        <div class="saved-day-pill-left">
+          <span class="saved-day-tag">DAY ${d}</span>
+          <span class="saved-day-cluster-title">${dayData.clusterName || dayData.name}</span>
+        </div>
+        <span class="saved-day-date-text">${dayDateStr}</span>
+      </div>
+      <div class="saved-day-places-list" id="saved-day-${d}-places"></div>
+    `;
+
+    const placesList = dayGroup.querySelector(`#saved-day-${d}-places`);
+
+    // Sequential stops
+    const activeStops = dayData.stops || [];
+    let stopSequenceIndex = 1;
+
+    activeStops.forEach((stop, idx) => {
+      if (stop.skipped) return;
+
+      const card = document.createElement("div");
+      card.className = "saved-place-item-card";
+      card.title = `Click to view in Live Itinerary (Day ${d})`;
+
+      card.innerHTML = `
+        <div class="saved-stop-seq-badge">${stopSequenceIndex}</div>
+        <div class="saved-stop-thumb-box">
+          <img src="${stop.image}" alt="${stop.name}" class="saved-stop-thumb-img" />
+        </div>
+        <div class="saved-stop-info-col">
+          <h4 class="saved-stop-name">${stop.name}</h4>
+          <div class="saved-stop-meta-row">
+            <span class="saved-stop-meta-pill">${stop.entry || 'Free Entry'}</span>
+            <span class="saved-stop-meta-pill">${stop.dwell || '1.5 hrs'}</span>
+          </div>
+          <div class="saved-stop-hours-row">
+            <span>●</span> ${stop.status || 'Verified Stop'}
+          </div>
+        </div>
+        <div class="saved-stop-view-arrow">›</div>
+      `;
+
+      // Clicking opens this stop directly in Screen 3.0 Live Itinerary
+      card.addEventListener("click", () => {
+        switchAppScreen("screen-itinerary");
+        setActiveBottomTab("itinerary");
+        renderItineraryDay(d);
+      });
+
+      placesList.appendChild(card);
+      stopSequenceIndex++;
+    });
+
+    container.appendChild(dayGroup);
+  }
 };

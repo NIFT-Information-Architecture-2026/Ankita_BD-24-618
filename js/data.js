@@ -19,7 +19,7 @@ const PLACES_DATA = [
     rating: 4.6,
     reviews: "18.4k",
     desc: "16th-century iconic four-minaret monument flanked by historic lacquer bangle markets.",
-    image: "https://images.unsplash.com/photo-1609137144813-7d9921338f24?auto=format&fit=crop&w=600&q=80"
+    image: "assets/places/charminar.jpg"
   },
   {
     id: 2,
@@ -37,7 +37,7 @@ const PLACES_DATA = [
     rating: 4.7,
     reviews: "9.2k",
     desc: "Opulent seat of the Asaf Jahi dynasty featuring the Khilwat Mubarak and vintage car collection.",
-    image: "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=600&q=80"
+    image: "assets/places/chowmahalla-palace.jpg"
   },
   {
     id: 3,
@@ -55,7 +55,7 @@ const PLACES_DATA = [
     rating: 4.5,
     reviews: "6.8k",
     desc: "One of India's largest historic mosques built from single granite bricks brought from Mecca.",
-    image: "https://images.unsplash.com/photo-1585123388867-3bfe6dd4bdbf?auto=format&fit=crop&w=600&q=80"
+    image: "assets/places/mecca-masjid.jpg"
   },
   {
     id: 4,
@@ -73,7 +73,7 @@ const PLACES_DATA = [
     rating: 4.6,
     reviews: "15.1k",
     desc: "One of the world's largest one-man antique collections, famed for the Veiled Rebecca and Musical Clock.",
-    image: "https://images.unsplash.com/photo-1566127444979-b3d2b654e3d7?auto=format&fit=crop&w=600&q=80"
+    image: "assets/places/salar-jung-museum.jpg"
   },
   {
     id: 5,

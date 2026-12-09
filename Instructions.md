@@ -46,5 +46,11 @@ At the end of every working session (or whenever I say *"Summarize today's progr
 - Provide a bulleted summary of all design decisions made, frameworks completed, and files created or modified.
 - Provide the exact terminal commands to stage, commit, and push the work to GitHub with a conventional commit message (e.g., `git add .`, `git commit -m "docs(ux): add empathy map and user journey for vintage archive"`, `git push origin main`).
 
+### 6. High-Velocity Streamlined Execution Protocol (Option C)
+To prevent latency, token bloat, and redundant multi-step delays across all sessions:
+- **Direct Batched Edits:** Never break simple requests into 4–5 sequential read/wait cycles. Execute HTML, CSS, and documentation updates directly in a single, batched turn.
+- **Pre-Mapped Architecture Awareness:** Leverage established line mappings and design token variables (`Phase5.0.md`) without redundant multi-turn file scanning.
+- **Immediate Documentation Sync:** Always update `Phase5.0.md` alongside code changes in the same turn.
+
 ---
 Let's begin. Acknowledge this role and ask me for my project's initial concept, cultural context, and target audience for **Phase 1: Narrative & Objectives**.
