@@ -18,10 +18,11 @@ let swappingStopIndex = null;
 let draggedStopIndex = null;
 
 // Calendar & Dynamic Planning Global State
-let calArrivalDate = new Date(2026, 9, 18); // 18 Oct 2026
-let calReturnDate = new Date(2026, 9, 21);  // 21 Oct 2026
-let calViewMonth = 9; // October (0-11)
-let calViewYear = 2026;
+const _todayNow = new Date();
+let calArrivalDate = new Date(_todayNow.getFullYear(), _todayNow.getMonth(), _todayNow.getDate());
+let calReturnDate = new Date(_todayNow.getFullYear(), _todayNow.getMonth(), _todayNow.getDate() + 3);
+let calViewMonth = _todayNow.getMonth();
+let calViewYear = _todayNow.getFullYear();
 let activeCalTarget = "arrival"; // "arrival" | "return"
 let activePlanDuration = 4; // Days calculated from Arrival and Return
 let currentPlanDynamic = "Solo";
@@ -597,6 +598,8 @@ function renderCalendarDays() {
   }
 
   // Current month days
+  const now = new Date();
+  const todayTime = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
   const arrTime = new Date(calArrivalDate.getFullYear(), calArrivalDate.getMonth(), calArrivalDate.getDate()).getTime();
   const retTime = new Date(calReturnDate.getFullYear(), calReturnDate.getMonth(), calReturnDate.getDate()).getTime();
 
@@ -608,33 +611,40 @@ function renderCalendarDays() {
     cell.className = "cal-day-cell";
     cell.textContent = day;
 
-    const isArrival = cellTime === arrTime;
-    const isReturn = cellTime === retTime;
-    const inRange = cellTime > arrTime && cellTime < retTime;
+    const isPastDate = cellTime < todayTime;
+    if (isPastDate) {
+      cell.classList.add("past-date");
+      cell.disabled = true;
+      cell.setAttribute("aria-disabled", "true");
+    } else {
+      const isArrival = cellTime === arrTime;
+      const isReturn = cellTime === retTime;
+      const inRange = cellTime > arrTime && cellTime < retTime;
 
-    if (isArrival) cell.classList.add("selected-arrival");
-    if (isReturn) cell.classList.add("selected-return");
-    if (inRange) cell.classList.add("in-range");
+      if (isArrival) cell.classList.add("selected-arrival");
+      if (isReturn) cell.classList.add("selected-return");
+      if (inRange) cell.classList.add("in-range");
 
-    cell.addEventListener("click", () => {
-      if (activeCalTarget === "arrival") {
-        calArrivalDate = currentCellDate;
-        if (calReturnDate.getTime() <= calArrivalDate.getTime()) {
-          calReturnDate = new Date(calArrivalDate.getTime() + 86400000 * 3); // 4 days trip
-        }
-        // Auto-switch to Return tab for smooth workflow
-        switchCalendarTarget("return");
-      } else {
-        if (currentCellDate.getTime() < calArrivalDate.getTime()) {
+      cell.addEventListener("click", () => {
+        if (activeCalTarget === "arrival") {
           calArrivalDate = currentCellDate;
+          if (calReturnDate.getTime() <= calArrivalDate.getTime()) {
+            calReturnDate = new Date(calArrivalDate.getTime() + 86400000 * 3); // 4 days trip
+          }
+          // Auto-switch to Return tab for smooth workflow
           switchCalendarTarget("return");
         } else {
-          calReturnDate = currentCellDate;
+          if (currentCellDate.getTime() < calArrivalDate.getTime()) {
+            calArrivalDate = currentCellDate;
+            switchCalendarTarget("return");
+          } else {
+            calReturnDate = currentCellDate;
+          }
         }
-      }
-      updateCalendarTabLabels();
-      renderCalendarDays();
-    });
+        updateCalendarTabLabels();
+        renderCalendarDays();
+      });
+    }
 
     grid.appendChild(cell);
   }
@@ -652,6 +662,128 @@ function renderCalendarDays() {
 
   updateCalendarTabLabels();
 }
+
+window.openLiveTripMap = function() {
+  openModal("modal-live-map");
+  const statusEl = document.getElementById("live-map-status");
+  const canvasEl = document.getElementById("live-map-canvas");
+  const listEl = document.getElementById("live-map-list");
+  if (!canvasEl || !listEl) return;
+
+  const PLACE_COORDS = {
+    "Charminar": [17.3616, 78.4747],
+    "Charminar & Laad Bazaar": [17.3616, 78.4747],
+    "Charminar & Clock Tower": [17.3616, 78.4747],
+    "Laad Bazaar": [17.3612, 78.4735],
+    "Chowmahalla Palace": [17.3578, 78.4717],
+    "Chowmahalla Palace Gardens": [17.3578, 78.4717],
+    "Chowmahalla Palace & Vintage Cars": [17.3578, 78.4717],
+    "Mecca Masjid": [17.3604, 78.4736],
+    "Salar Jung Museum": [17.3714, 78.4804],
+    "Golconda Fort": [17.3833, 78.4011],
+    "Qutb Shahi Tombs": [17.3949, 78.3967],
+    "Taramati Baradari": [17.3752, 78.3746],
+    "Durgam Cheruvu Lake": [17.4293, 78.3879],
+    "Durgam Cheruvu & Cable Bridge": [17.4293, 78.3879],
+    "Shilparamam": [17.4526, 78.3787],
+    "Shilparamam Arts Village": [17.4526, 78.3787],
+    "Raidurg Skywalk": [17.4422, 78.3772],
+    "Hussain Sagar Lake": [17.4239, 78.4738],
+    "Hussain Sagar Lake & Buddha Statue": [17.4156, 78.4750],
+    "Birla Mandir": [17.4062, 78.4691],
+    "Birla Mandir & Planetarium": [17.4062, 78.4691],
+    "Maula Ali Hill": [17.4639, 78.5625],
+    "Paigah Tombs": [17.3426, 78.5015],
+    "Ramoji Film City": [17.2543, 78.6808]
+  };
+
+  function haversineKm(lat1, lon1, lat2, lon2) {
+    const R = 6371;
+    const dLat = (lat2 - lat1) * Math.PI / 180;
+    const dLon = (lon2 - lon1) * Math.PI / 180;
+    const a = Math.sin(dLat / 2) ** 2 +
+      Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+      Math.sin(dLon / 2) ** 2;
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  function renderMapWithOrigin(userLat, userLon, isLive) {
+    if (statusEl) {
+      statusEl.textContent = isLive
+        ? `Live GPS (${userLat.toFixed(3)}, ${userLon.toFixed(3)})`
+        : "Showing distances from Hyderabad Center";
+    }
+
+    const stops = [];
+    const seen = new Set();
+    const totalDays = Math.min(4, Math.max(1, activePlanDuration || 3));
+    for (let d = 1; d <= totalDays; d++) {
+      const dayData = activeItineraryState[d];
+      if (dayData && dayData.stops) {
+        dayData.stops.forEach(s => {
+          if (!s.skipped && !seen.has(s.name)) {
+            seen.add(s.name);
+            const coords = PLACE_COORDS[s.name] || PLACE_COORDS[s.name.split("&")[0].trim()] || [17.3850 + (stops.length * 0.01), 78.4867 + (stops.length * 0.01)];
+            const distKm = haversineKm(userLat, userLon, coords[0], coords[1]);
+            stops.push({ name: s.name, lat: coords[0], lon: coords[1], distKm });
+          }
+        });
+      }
+    }
+
+    const allLats = [userLat, ...stops.map(s => s.lat)];
+    const allLons = [userLon, ...stops.map(s => s.lon)];
+    const minLat = Math.min(...allLats) - 0.015;
+    const maxLat = Math.max(...allLats) + 0.015;
+    const minLon = Math.min(...allLons) - 0.015;
+    const maxLon = Math.max(...allLons) + 0.015;
+
+    const toX = lon => 12 + ((lon - minLon) / Math.max(0.001, maxLon - minLon)) * 76;
+    const toY = lat => 88 - ((lat - minLat) / Math.max(0.001, maxLat - minLat)) * 76;
+
+    const ux = toX(userLon);
+    const uy = toY(userLat);
+
+    let svgLines = `<svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute; inset:0; width:100%; height:100%;">`;
+    stops.forEach(s => {
+      svgLines += `<line x1="${ux}" y1="${uy}" x2="${toX(s.lon)}" y2="${toY(s.lat)}" stroke="#B85C36" stroke-width="0.6" stroke-dasharray="2 2" opacity="0.55"/>`;
+    });
+    svgLines += `</svg>`;
+
+    let pinsHtml = `<div style="position:absolute; left:${ux}%; top:${uy}%; transform:translate(-50%,-50%); z-index:4; text-align:center;">
+      <div style="width:14px; height:14px; background:#E96830; border:2.5px solid #FFF; border-radius:50%; box-shadow:0 0 0 4px rgba(233,104,48,0.28); margin:0 auto;"></div>
+      <span style="font-family:var(--font-inter); font-size:9.5px; font-weight:700; color:#20263B; background:#FFF; padding:1px 5px; border-radius:6px; white-space:nowrap;">You</span>
+    </div>`;
+
+    stops.forEach((s, idx) => {
+      const px = toX(s.lon);
+      const py = toY(s.lat);
+      pinsHtml += `<div style="position:absolute; left:${px}%; top:${py}%; transform:translate(-50%,-50%); z-index:3; text-align:center;">
+        <div style="width:18px; height:18px; background:#B85C36; color:#FFF; border:2px solid #FFF; border-radius:50%; font-size:9.5px; font-weight:700; display:flex; align-items:center; justify-content:center; margin:0 auto;">${idx + 1}</div>
+      </div>`;
+    });
+
+    canvasEl.innerHTML = svgLines + pinsHtml;
+
+    listEl.innerHTML = stops.map((s, idx) => {
+      const distLabel = s.distKm < 1 ? `${Math.round(s.distKm * 1000)} m away` : `${s.distKm.toFixed(1)} km away`;
+      return `<div style="display:flex; justify-content:space-between; align-items:center; background:#FFF5EA; border:1px solid #EFD9C7; border-radius:10px; padding:7px 10px;">
+        <span style="font-family:var(--font-inter); font-size:12px; font-weight:600; color:#20263B;">${idx + 1}. ${s.name}</span>
+        <span style="font-family:var(--font-inter); font-size:11px; font-weight:700; color:#B85C36;">${distLabel}</span>
+      </div>`;
+    }).join("");
+  }
+
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+      pos => renderMapWithOrigin(pos.coords.latitude, pos.coords.longitude, true),
+      () => renderMapWithOrigin(17.3850, 78.4867, false),
+      { timeout: 4000 }
+    );
+  } else {
+    renderMapWithOrigin(17.3850, 78.4867, false);
+  }
+};
 
 window.confirmCalendarDates = function() {
   document.getElementById("label-arrival-date").textContent = formatDateDisplay(calArrivalDate);
@@ -2733,18 +2865,18 @@ window.renderSavedItinerary = function() {
     const diffDays = Math.round((calReturnDate.getTime() - calArrivalDate.getTime()) / (1000 * 60 * 60 * 24));
     const nights = Math.max(1, diffDays);
     const days = nights + 1;
-    datesLabel.textContent = `📅 ${formatDateDisplay(calArrivalDate)} – ${formatDateDisplay(calReturnDate)} (${days} Days / ${nights} Nights)`;
+    datesLabel.textContent = `${formatDateDisplay(calArrivalDate)} – ${formatDateDisplay(calReturnDate)} (${days} Days / ${nights} Nights)`;
   }
 
   const dynamicLabel = document.getElementById("saved-chip-dynamic");
   if (dynamicLabel) {
-    dynamicLabel.textContent = `👤 ${currentPlanDynamic} Traveller`;
+    dynamicLabel.textContent = `${currentPlanDynamic} Traveller`;
   }
 
   const budgetLabel = document.getElementById("saved-chip-budget");
   if (budgetLabel) {
     const norm = normalizeBudgetTier(currentPlanBudgetTier);
-    budgetLabel.textContent = `👛 ${norm.charAt(0).toUpperCase() + norm.slice(1)}`;
+    budgetLabel.textContent = `${norm.charAt(0).toUpperCase() + norm.slice(1)}`;
   }
 
   // Count total planned stops
@@ -2760,7 +2892,7 @@ window.renderSavedItinerary = function() {
 
   const stopsLabel = document.getElementById("saved-chip-stops");
   if (stopsLabel) {
-    stopsLabel.textContent = `📍 ${totalStopsCount} Planned Stops`;
+    stopsLabel.textContent = `${totalStopsCount} Planned Stops`;
   }
 
   // 2. Render each day sequentially with its verified places
@@ -2808,8 +2940,8 @@ window.renderSavedItinerary = function() {
         <div class="saved-stop-info-col">
           <h4 class="saved-stop-name">${stop.name}</h4>
           <div class="saved-stop-meta-row">
-            <span class="saved-stop-meta-pill">${stop.entry || 'Free Entry'}</span>
-            <span class="saved-stop-meta-pill">${stop.dwell || '1.5 hrs'}</span>
+            <span class="saved-stop-meta-pill">${(stop.entry || 'Free Entry').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu, '').trim()}</span>
+            <span class="saved-stop-meta-pill">${(stop.dwell || '1.5 hrs').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu, '').trim()}</span>
           </div>
           <div class="saved-stop-hours-row">
             <span>●</span> ${stop.status || 'Verified Stop'}

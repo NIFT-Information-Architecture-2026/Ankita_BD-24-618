@@ -266,7 +266,7 @@
         <!-- Hero Title with Charminar Watercolor Backdrop -->
         <div class="plan-hero-header">
           <div class="plan-hero-text-col">
-            <h1 class="plan-hero-main-title">Let's Explore More <span class="hero-sparkle">✨</span></h1>
+            <h1 class="plan-hero-main-title">Let's Explore More</h1>
             <div class="hero-brushstroke-curve"></div>
           </div>
           <div class="plan-hero-landmark-bg" aria-label="Charminar Watercolor Backdrop"></div>
@@ -566,7 +566,7 @@
               <span class="itinerary-title-line">Itinerary</span>
             </h1>
             <div class="itinerary-nav-actions">
-              <button class="itinerary-map-icon-btn" title="View Map" onclick="alert('🗺️ Map Cluster View: Old City heritage route')">
+              <button class="itinerary-map-icon-btn" title="View Live Map" onclick="openLiveTripMap()">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>
               </button>
               <button class="btn-sos-top" id="btn-itinerary-sos">
@@ -648,7 +648,7 @@
             </button>
             <h1 class="itinerary-page-title">Curated Stays</h1>
             <div class="itinerary-nav-actions">
-              <button class="itinerary-map-icon-btn" title="View Map" onclick="alert('🗺️ Map View: Verified accommodations in Hyderabad')">
+              <button class="itinerary-map-icon-btn" title="View Live Map" onclick="openLiveTripMap()">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>
               </button>
               <button class="btn-sos-top" onclick="openModal('modal-sos-overlay')">
@@ -1158,7 +1158,7 @@
           <!-- Top Navigation Header -->
           <header class="saved-top-header-banner">
             <div style="display:flex; align-items:center; gap:10px;">
-              <button id="btn-back-saved-to-home" class="itinerary-back-btn" title="Back to Home">←</button>
+              <button id="btn-back-saved-to-home" class="itinerary-back-btn" title="Back to Home"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A8A09A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></button>
               <h1 class="saved-header-title">Saved Itinerary</h1>
             </div>
             <div class="header-right-actions">
@@ -1171,7 +1171,6 @@
           <div class="saved-trip-overview-card">
             <div class="saved-trip-header-row">
               <div>
-                <span class="saved-trip-eyebrow">Your Confirmed Journey ✨</span>
                 <h2 class="saved-trip-main-title" id="saved-trip-title">Hyderabad Heritage Expedition</h2>
               </div>
               <div class="saved-trip-active-badge">Active Plan</div>
@@ -1179,15 +1178,15 @@
 
             <!-- Metadata Chips -->
             <div class="saved-trip-meta-chips" id="saved-trip-meta-chips">
-              <span class="saved-chip" id="saved-chip-dates">📅 Nov 24 – Nov 27 • 3 Days</span>
-              <span class="saved-chip" id="saved-chip-dynamic">👤 Solo Traveller</span>
-              <span class="saved-chip" id="saved-chip-budget">👛 Budget-Friendly</span>
-              <span class="saved-chip" id="saved-chip-stops">📍 9 Stops Planned</span>
+              <span class="saved-chip" id="saved-chip-dates">Nov 24 – Nov 27 • 3 Days</span>
+              <span class="saved-chip" id="saved-chip-dynamic">Solo Traveller</span>
+              <span class="saved-chip" id="saved-chip-budget">Budget-Friendly</span>
+              <span class="saved-chip" id="saved-chip-stops">9 Stops Planned</span>
             </div>
 
             <!-- Launch Live Itinerary Action -->
             <button class="btn-launch-live-itin" id="btn-launch-live-itin-from-saved">
-              <span>🚀</span> Launch Live Itinerary Mode →
+              Launch Live Itinerary Mode →
             </button>
           </div>
 
@@ -1273,25 +1272,45 @@
   </div>
 
   <!-- Modal 3: SOS Emergency Overlay -->
-  <div id="modal-sos-overlay" class="modal-overlay" onclick="closeModal('modal-sos-overlay')">
-    <div class="modal-dialog-box" onclick="event.stopPropagation()" style="border-top:4px solid #BD5338;">
-      <div style="font-size:34px; margin-bottom:6px;">🛡️</div>
-      <h3 style="font-family:var(--font-serif); font-size:17px; font-weight:700; color:#BD5338; margin-bottom:4px;">1-Tap Emergency SOS</h3>
-      <p style="font-size:11px; color:var(--color-slate); margin-bottom:14px;">
-        Immediate emergency assistance for Hyderabad travelers.
-      </p>
-      <div style="display:flex; flex-direction:column; gap:8px;">
-        <button class="btn-generate-itinerary-hero" style="background:#C53030; padding:10px;" onclick="alert('Calling Telangana Police 112...')">
-          🚨 Dial Police Helpline (112)
-        </button>
-        <button class="btn-generate-itinerary-hero" style="background:#BD5338; padding:10px;" onclick="alert('Calling Women Safety Helpline (1091 / SHE Teams)...')">
-          🌸 Women Safety (SHE Teams: 1091)
-        </button>
-        <button class="btn-generate-itinerary-hero" style="background:#555; padding:10px;" onclick="alert('Real-time GPS coordinates dispatched to emergency contacts.')">
-          📍 Share GPS Live Location
-        </button>
-        <button class="state-toggle-btn" style="margin-top:4px; padding:6px;" onclick="closeModal('modal-sos-overlay')">Close</button>
+  <div id="modal-sos-overlay" class="modal-overlay sos-modal-overlay" onclick="closeModal('modal-sos-overlay')">
+    <div class="sos-modal-box" onclick="event.stopPropagation()">
+      <div class="sos-shield-icon" aria-hidden="true">
+        <svg width="46" height="52" viewBox="0 0 24 26" fill="none">
+          <path d="M12 1.5L2.5 5.5V12.2C2.5 18.1 6.55 23.5 12 24.9C17.45 23.5 21.5 18.1 21.5 12.2V5.5L12 1.5Z" fill="#B85C36"/>
+          <path d="M12 3.3L4.3 6.55V12.2C4.3 17.1 7.6 21.6 12 22.85C16.4 21.6 19.7 17.1 19.7 12.2V6.55L12 3.3Z" fill="none" stroke="#FDF0E3" stroke-width="1.3"/>
+          <path d="M8.7 13L11 15.3L15.6 10.6" stroke="#FDF0E3" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
       </div>
+      <h3 class="sos-modal-title">One - Tap Emergency SOS</h3>
+      <p class="sos-modal-subtitle">Immediate Emergency Assistance</p>
+      <div class="sos-modal-actions">
+        <button class="sos-action-btn" onclick="alert('Calling Telangana Police 112...')">
+          Dial Police Helpline
+        </button>
+        <button class="sos-action-btn" onclick="alert('Calling Women Safety Helpline (1091 / SHE Teams)...')">
+          Women Safety ( SHE Teams : 1091 )
+        </button>
+        <button class="sos-action-btn" onclick="alert('Real-time GPS coordinates dispatched to emergency contacts.')">
+          Share GPS Live Location
+        </button>
+        <button class="sos-close-btn" onclick="closeModal('modal-sos-overlay')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Live Location & Planned Destinations Map -->
+  <div id="modal-live-map" class="modal-overlay sos-modal-overlay" onclick="closeModal('modal-live-map')">
+    <div class="sos-modal-box" onclick="event.stopPropagation()" style="max-width:355px; padding:18px 16px; text-align:left;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <div>
+          <h3 style="font-family:var(--font-cormorant); font-size:22px; font-weight:700; color:#20263B; line-height:1.1;">Live Trip Map</h3>
+          <span id="live-map-status" style="font-family:var(--font-inter); font-size:11px; color:#B85C36;">Locating your position...</span>
+        </div>
+        <button onclick="closeModal('modal-live-map')" style="background:none; border:none; font-size:18px; color:#A8A09A; cursor:pointer;">✕</button>
+      </div>
+      <div id="live-map-canvas" style="position:relative; width:100%; height:200px; background:#FAF0E4; border:1px solid #EFD9C7; border-radius:16px; overflow:hidden; margin-bottom:12px;"></div>
+      <div id="live-map-list" style="max-height:150px; overflow-y:auto; display:flex; flex-direction:column; gap:6px; margin-bottom:12px;"></div>
+      <button class="sos-close-btn" onclick="closeModal('modal-live-map')">Close</button>
     </div>
   </div>
 

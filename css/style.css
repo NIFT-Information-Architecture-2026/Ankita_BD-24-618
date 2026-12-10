@@ -1329,18 +1329,22 @@ body {
 }
 
 .itinerary-map-icon-btn {
-  background: #FFF;
-  border: 1px solid #E8E1D8;
+  background: #B85C36;
+  border: none;
   border-radius: 50%;
   width: 32px;
   height: 32px;
   font-size: 16px;
   cursor: pointer;
-  color: var(--color-charcoal);
+  color: #FFFFFF;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 2px 6px rgba(184, 92, 54, 0.28);
+}
+
+.itinerary-map-icon-btn svg {
+  stroke: #FFFFFF;
 }
 
 .itinerary-user-avatar {
@@ -2854,14 +2858,14 @@ body {
   position: absolute;
   top: 0;
   left: 0;
-  width: 120px;
-  height: 175px;
-  background-image: url('https://images.unsplash.com/photo-1609137144813-7d9921338f24?auto=format&fit=crop&w=400&q=80');
+  width: 100%;
+  height: 185px;
+  background-image: url('../assets/exp-charminar-bg.png');
   background-size: cover;
-  background-position: top center;
-  opacity: 0.38;
-  mask-image: linear-gradient(to right, black 40%, transparent 95%), linear-gradient(to bottom, black 55%, transparent 95%);
-  -webkit-mask-image: linear-gradient(to right, black 40%, transparent 95%), linear-gradient(to bottom, black 55%, transparent 95%);
+  background-position: center top;
+  opacity: 0.47;
+  mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
   pointer-events: none;
   z-index: 1;
 }
@@ -3464,13 +3468,16 @@ body {
   transition: all 0.12s ease;
 }
 
-.cal-day-cell:hover:not(.other-month) {
+.cal-day-cell:hover:not(.other-month):not(.past-date) {
   background: #EAE3D6;
 }
 
-.cal-day-cell.other-month {
+.cal-day-cell.other-month,
+.cal-day-cell.past-date {
   color: #C5C2BA;
-  cursor: default;
+  cursor: not-allowed;
+  opacity: 0.55;
+  pointer-events: none;
 }
 
 .cal-day-cell.selected-arrival,
@@ -3530,6 +3537,82 @@ body {
   position: relative;
   overflow-x: hidden;
   padding: 0 0 90px;
+  font-family: var(--font-inter);
+  font-weight: 400;
+}
+
+/* Centered Medium Emergency SOS Pop-Up */
+.sos-modal-overlay.active {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.sos-modal-box {
+  width: 100%;
+  max-width: 340px;
+  background: #FDF0E3;
+  border-radius: 22px;
+  border-top: 8px solid #E96830;
+  padding: 24px 20px 20px;
+  text-align: center;
+  box-shadow: 0 20px 44px rgba(32, 38, 59, 0.28);
+}
+
+.sos-shield-icon {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.sos-modal-title {
+  font-family: var(--font-cormorant);
+  font-size: 25px;
+  font-weight: 700;
+  color: #B85C36;
+  line-height: 1.15;
+  margin-bottom: 4px;
+}
+
+.sos-modal-subtitle {
+  font-family: var(--font-inter);
+  font-size: 12px;
+  font-weight: 400;
+  color: #1C1814;
+  margin-bottom: 18px;
+}
+
+.sos-modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sos-action-btn {
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: 999px;
+  border: none;
+  background: #E96830;
+  color: #FFFFFF;
+  font-family: var(--font-inter);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sos-close-btn {
+  width: 100%;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1.5px solid #E96830;
+  background: transparent;
+  color: #E96830;
+  font-family: var(--font-inter);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .saved-screen-wrapper {
@@ -3544,12 +3627,13 @@ body {
 }
 
 .saved-header-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-cormorant);
   font-size: var(--type-hero-heading-size);
-  font-weight: var(--type-hero-heading-weight);
+  font-weight: 700;
   color: var(--color-charcoal);
   letter-spacing: -0.3px;
   line-height: 1.15;
+  margin-top: 0;
 }
 
 /* Trip Overview Summary Card */
@@ -3580,8 +3664,8 @@ body {
 }
 
 .saved-trip-main-title {
-  font-family: var(--font-serif);
-  font-size: 17px;
+  font-family: var(--font-cormorant);
+  font-size: 21px;
   font-weight: 700;
   color: var(--color-charcoal);
   line-height: 1.25;
@@ -3643,8 +3727,8 @@ body {
 }
 
 .saved-section-title {
-  font-family: var(--font-serif);
-  font-size: 16px;
+  font-family: var(--font-cormorant);
+  font-size: 19px;
   font-weight: 700;
   color: var(--color-charcoal);
   margin-bottom: 2px;
@@ -3687,8 +3771,8 @@ body {
 }
 
 .saved-day-cluster-title {
-  font-family: var(--font-serif);
-  font-size: 13.5px;
+  font-family: var(--font-cormorant);
+  font-size: 16px;
   font-weight: 700;
   color: var(--color-charcoal);
 }
@@ -3764,7 +3848,7 @@ body {
 }
 
 .saved-stop-name {
-  font-family: var(--font-serif);
+  font-family: var(--font-cormorant);
   font-size: 14px;
   font-weight: 700;
   color: var(--color-charcoal);
