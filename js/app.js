@@ -707,28 +707,40 @@ window.openLiveTripMap = function() {
     return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
   }
 
-  function renderMapWithOrigin(userLat, userLon, isLive) {
+  function renderMapWithOrigin(userLat, userLon, isLive, selectedDay = 1) {
     if (statusEl) {
       statusEl.textContent = isLive
         ? `Live GPS (${userLat.toFixed(3)}, ${userLon.toFixed(3)})`
         : "Showing distances from Hyderabad Center";
     }
 
+    const totalDays = Math.min(4, Math.max(1, activePlanDuration || 3));
+    const dayTabsEl = document.getElementById("live-map-day-tabs");
+    if (dayTabsEl) {
+      dayTabsEl.innerHTML = "";
+      for (let d = 1; d <= totalDays; d++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isActive = d === selectedDay;
+        btn.textContent = `Day ${d}`;
+        btn.style.cssText = `padding:5px 12px; border-radius:999px; font-family:var(--font-inter); font-size:11.5px; font-weight:${isActive ? "700" : "400"}; border:1px solid ${isActive ? "#E96830" : "#EFD9C7"}; background:${isActive ? "#E96830" : "#FFF5EA"}; color:${isActive ? "#FFFFFF" : "#34333A"}; cursor:pointer; white-space:nowrap;`;
+        btn.addEventListener("click", () => renderMapWithOrigin(userLat, userLon, isLive, d));
+        dayTabsEl.appendChild(btn);
+      }
+    }
+
     const stops = [];
     const seen = new Set();
-    const totalDays = Math.min(4, Math.max(1, activePlanDuration || 3));
-    for (let d = 1; d <= totalDays; d++) {
-      const dayData = activeItineraryState[d];
-      if (dayData && dayData.stops) {
-        dayData.stops.forEach(s => {
-          if (!s.skipped && !seen.has(s.name)) {
-            seen.add(s.name);
-            const coords = PLACE_COORDS[s.name] || PLACE_COORDS[s.name.split("&")[0].trim()] || [17.3850 + (stops.length * 0.01), 78.4867 + (stops.length * 0.01)];
-            const distKm = haversineKm(userLat, userLon, coords[0], coords[1]);
-            stops.push({ name: s.name, lat: coords[0], lon: coords[1], distKm });
-          }
-        });
-      }
+    const dayData = activeItineraryState[selectedDay];
+    if (dayData && dayData.stops) {
+      dayData.stops.forEach(s => {
+        if (!s.skipped && !seen.has(s.name)) {
+          seen.add(s.name);
+          const coords = PLACE_COORDS[s.name] || PLACE_COORDS[s.name.split("&")[0].trim()] || [17.3850 + (stops.length * 0.01), 78.4867 + (stops.length * 0.01)];
+          const distKm = haversineKm(userLat, userLon, coords[0], coords[1]);
+          stops.push({ name: s.name, lat: coords[0], lon: coords[1], distKm });
+        }
+      });
     }
 
     const allLats = [userLat, ...stops.map(s => s.lat)];
@@ -738,37 +750,42 @@ window.openLiveTripMap = function() {
     const minLon = Math.min(...allLons) - 0.015;
     const maxLon = Math.max(...allLons) + 0.015;
 
-    const toX = lon => 12 + ((lon - minLon) / Math.max(0.001, maxLon - minLon)) * 76;
-    const toY = lat => 88 - ((lat - minLat) / Math.max(0.001, maxLat - minLat)) * 76;
+    const toX = lon => 14 + ((lon - minLon) / Math.max(0.001, maxLon - minLon)) * 72;
+    const toY = lat => 84 - ((lat - minLat) / Math.max(0.001, maxLat - minLat)) * 68;
 
     const ux = toX(userLon);
     const uy = toY(userLat);
 
-    let svgLines = `<svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute; inset:0; width:100%; height:100%;">`;
-    stops.forEach(s => {
-      svgLines += `<line x1="${ux}" y1="${uy}" x2="${toX(s.lon)}" y2="${toY(s.lat)}" stroke="#B85C36" stroke-width="0.6" stroke-dasharray="2 2" opacity="0.55"/>`;
-    });
-    svgLines += `</svg>`;
-
-    let pinsHtml = `<div style="position:absolute; left:${ux}%; top:${uy}%; transform:translate(-50%,-50%); z-index:4; text-align:center;">
-      <div style="width:14px; height:14px; background:#E96830; border:2.5px solid #FFF; border-radius:50%; box-shadow:0 0 0 4px rgba(233,104,48,0.28); margin:0 auto;"></div>
-      <span style="font-family:var(--font-inter); font-size:9.5px; font-weight:700; color:#20263B; background:#FFF; padding:1px 5px; border-radius:6px; white-space:nowrap;">You</span>
+    let pinsHtml = `<div class="live-map-pin-wrap" style="position:absolute; left:${ux}%; top:${uy}%; transform:translate(-50%,-100%); z-index:4; cursor:pointer;" onclick="this.querySelector('.live-map-pin-label').classList.toggle('visible')">
+      <span class="live-map-pin-label visible" style="position:absolute; bottom:100%; left:50%; transform:translateX(-50%); margin-bottom:3px; background:#20263B; color:#FFF; font-family:var(--font-inter); font-size:9.5px; font-weight:700; padding:2px 6px; border-radius:6px; white-space:nowrap; box-shadow:0 2px 6px rgba(0,0,0,0.18);">You</span>
+      <svg width="22" height="28" viewBox="0 0 24 30" fill="none"><path d="M12 0C5.37 0 0 5.37 0 12c0 8.25 12 18 12 18s12-9.75 12-18c0-6.63-5.37-12-12-12z" fill="#E96830"/><circle cx="12" cy="11.5" r="4.2" fill="#FFFFFF"/></svg>
     </div>`;
 
-    stops.forEach((s, idx) => {
+    stops.forEach(s => {
       const px = toX(s.lon);
       const py = toY(s.lat);
-      pinsHtml += `<div style="position:absolute; left:${px}%; top:${py}%; transform:translate(-50%,-50%); z-index:3; text-align:center;">
-        <div style="width:18px; height:18px; background:#B85C36; color:#FFF; border:2px solid #FFF; border-radius:50%; font-size:9.5px; font-weight:700; display:flex; align-items:center; justify-content:center; margin:0 auto;">${idx + 1}</div>
-      </div>`;
+      pinsHtml += `<button type="button" class="live-map-pin-btn" style="position:absolute; left:${px}%; top:${py}%; transform:translate(-50%,-100%); z-index:3; background:none; border:none; padding:0; cursor:pointer;" title="${s.name}">
+        <span class="live-map-pin-label" style="display:none; position:absolute; bottom:100%; left:50%; transform:translateX(-50%); margin-bottom:3px; background:#FFF5EA; color:#20263B; border:1px solid #B85C36; font-family:var(--font-inter); font-size:9.5px; font-weight:700; padding:2px 7px; border-radius:6px; white-space:nowrap; box-shadow:0 2px 6px rgba(0,0,0,0.14);">${s.name}</span>
+        <svg width="20" height="26" viewBox="0 0 24 30" fill="none"><path d="M12 0C5.37 0 0 5.37 0 12c0 8.25 12 18 12 18s12-9.75 12-18c0-6.63-5.37-12-12-12z" fill="#B85C36"/><circle cx="12" cy="11.5" r="4.2" fill="#FFFFFF"/></svg>
+      </button>`;
     });
 
-    canvasEl.innerHTML = svgLines + pinsHtml;
+    canvasEl.innerHTML = pinsHtml;
 
-    listEl.innerHTML = stops.map((s, idx) => {
+    canvasEl.querySelectorAll(".live-map-pin-btn").forEach(pin => {
+      pin.addEventListener("click", e => {
+        e.stopPropagation();
+        const label = pin.querySelector(".live-map-pin-label");
+        const isShown = label.style.display === "block";
+        canvasEl.querySelectorAll(".live-map-pin-btn .live-map-pin-label").forEach(l => l.style.display = "none");
+        label.style.display = isShown ? "none" : "block";
+      });
+    });
+
+    listEl.innerHTML = stops.map(s => {
       const distLabel = s.distKm < 1 ? `${Math.round(s.distKm * 1000)} m away` : `${s.distKm.toFixed(1)} km away`;
       return `<div style="display:flex; justify-content:space-between; align-items:center; background:#FFF5EA; border:1px solid #EFD9C7; border-radius:10px; padding:7px 10px;">
-        <span style="font-family:var(--font-inter); font-size:12px; font-weight:600; color:#20263B;">${idx + 1}. ${s.name}</span>
+        <span style="font-family:var(--font-inter); font-size:12px; font-weight:600; color:#20263B;">${s.name}</span>
         <span style="font-family:var(--font-inter); font-size:11px; font-weight:700; color:#B85C36;">${distLabel}</span>
       </div>`;
     }).join("");
